@@ -5,7 +5,7 @@
     "nationNameZh": "中华人民共和国",
     "portalName": "Central People's Government Portal",
     "portalNameZh": "中央人民政府门户网站",
-    "tagline": "Serving the people of the Republic across the Roblox community.",
+    "tagline": "The People's Republic of China on Roblox",
     "disclaimer": "Not affiliated with the Government of the People's Republic of China.",
     "capital": "Beijing",
     "founded": "2026",
@@ -243,7 +243,7 @@
       "summary": "Conducts the foreign relations of the state.",
       "body": "",
       "discord": "",
-      "link": "#/mofa"
+      "link": "https://www.roblox.com/communities/35024128/in-stry-of-Foreign-Affairs#!/about"
     },
     {
       "id": "mnd",
@@ -334,7 +334,7 @@
       "summary": "Policing and public order. Administers the National Immigration Administration.",
       "body": "",
       "discord": "",
-      "link": ""
+      "link": "https://www.roblox.com/communities/34814034/in-stry-of-Public-Security#!/about"
     },
     {
       "id": "mss",
@@ -347,7 +347,7 @@
       "summary": "State security.",
       "body": "",
       "discord": "",
-      "link": ""
+      "link": "https://www.roblox.com/communities/34814041/in-stry-of-State-Security#!/about"
     },
     {
       "id": "mca",
@@ -373,7 +373,7 @@
       "summary": "Legal administration and the rule of law.",
       "body": "",
       "discord": "",
-      "link": ""
+      "link": "https://www.roblox.com/communities/476798350/in-stry-of-Just-ce#!/about"
     },
     {
       "id": "mof",
