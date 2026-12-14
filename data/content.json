@@ -280,32 +280,6 @@
       }
     },
     {
-      "id": "ndrc",
-      "group": "Constituent Department",
-      "name": "National Development and Reform Commission",
-      "nameZh": "国家发展和改革委员会",
-      "abbr": "NDRC",
-      "head": "",
-      "headTitle": "Chairman",
-      "summary": "Economic planning and development policy.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
-      "id": "moe",
-      "group": "Constituent Department",
-      "name": "Ministry of Education",
-      "nameZh": "教育部",
-      "abbr": "MOE",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Education and training.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
       "id": "most",
       "group": "Constituent Department",
       "name": "Ministry of Science and Technology",
@@ -314,32 +288,6 @@
       "head": "",
       "headTitle": "Minister",
       "summary": "Science and technology development.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
-      "id": "miit",
-      "group": "Constituent Department",
-      "name": "Ministry of Industry and Information Technology",
-      "nameZh": "工业和信息化部",
-      "abbr": "MIIT",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Industry, telecommunications and the internet.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
-      "id": "neac",
-      "group": "Constituent Department",
-      "name": "National Ethnic Affairs Commission",
-      "nameZh": "国家民族事务委员会",
-      "abbr": "NEAC",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Ethnic affairs.",
       "body": "",
       "discord": "",
       "link": ""
@@ -385,19 +333,6 @@
       }
     },
     {
-      "id": "mca",
-      "group": "Constituent Department",
-      "name": "Ministry of Civil Affairs",
-      "nameZh": "民政部",
-      "abbr": "MCA",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Civil registration, social organizations and welfare.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
       "id": "moj",
       "group": "Constituent Department",
       "name": "Ministry of Justice",
@@ -418,71 +353,6 @@
       }
     },
     {
-      "id": "mof",
-      "group": "Constituent Department",
-      "name": "Ministry of Finance",
-      "nameZh": "财政部",
-      "abbr": "MOF",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Public finance and the state budget.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
-      "id": "mohrss",
-      "group": "Constituent Department",
-      "name": "Ministry of Human Resources and Social Security",
-      "nameZh": "人力资源和社会保障部",
-      "abbr": "MOHRSS",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Employment and social security.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
-      "id": "mnr",
-      "group": "Constituent Department",
-      "name": "Ministry of Natural Resources",
-      "nameZh": "自然资源部",
-      "abbr": "MNR",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Land, resources and surveying.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
-      "id": "mee",
-      "group": "Constituent Department",
-      "name": "Ministry of Ecology and Environment",
-      "nameZh": "生态环境部",
-      "abbr": "MEE",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Environmental protection.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
-      "id": "mohurd",
-      "group": "Constituent Department",
-      "name": "Ministry of Housing and Urban-Rural Development",
-      "nameZh": "住房和城乡建设部",
-      "abbr": "MOHURD",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Housing, construction and urban planning.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
       "id": "mot",
       "group": "Constituent Department",
       "name": "Ministry of Transport",
@@ -496,19 +366,6 @@
       "link": ""
     },
     {
-      "id": "mwr",
-      "group": "Constituent Department",
-      "name": "Ministry of Water Resources",
-      "nameZh": "水利部",
-      "abbr": "MWR",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Water resources.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
       "id": "mara",
       "group": "Constituent Department",
       "name": "Ministry of Agriculture and Rural Affairs",
@@ -517,19 +374,6 @@
       "head": "",
       "headTitle": "Minister",
       "summary": "Agriculture and rural development.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
-      "id": "mofcom",
-      "group": "Constituent Department",
-      "name": "Ministry of Commerce",
-      "nameZh": "商务部",
-      "abbr": "MOFCOM",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Domestic and foreign trade.",
       "body": "",
       "discord": "",
       "link": ""
@@ -555,19 +399,6 @@
       }
     },
     {
-      "id": "nhc",
-      "group": "Constituent Department",
-      "name": "National Health Commission",
-      "nameZh": "国家卫生健康委员会",
-      "abbr": "NHC",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Public health.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
       "id": "mva",
       "group": "Constituent Department",
       "name": "Ministry of Veterans Affairs",
@@ -576,19 +407,6 @@
       "head": "",
       "headTitle": "Minister",
       "summary": "Veterans' services.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
-      "id": "mem",
-      "group": "Constituent Department",
-      "name": "Ministry of Emergency Management",
-      "nameZh": "应急管理部",
-      "abbr": "MEM",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Disaster response and work safety.",
       "body": "",
       "discord": "",
       "link": ""
@@ -607,19 +425,6 @@
       "link": ""
     },
     {
-      "id": "nao",
-      "group": "Constituent Department",
-      "name": "National Audit Office",
-      "nameZh": "审计署",
-      "abbr": "NAO",
-      "head": "",
-      "headTitle": "Auditor-General",
-      "summary": "State audit.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
       "id": "gacc",
       "group": "Directly Under the State Council",
       "name": "General Administration of Customs",
@@ -628,32 +433,6 @@
       "head": "",
       "headTitle": "Minister",
       "summary": "Customs and border trade.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
-      "id": "samr",
-      "group": "Directly Under the State Council",
-      "name": "State Administration for Market Regulation",
-      "nameZh": "国家市场监督管理总局",
-      "abbr": "SAMR",
-      "head": "",
-      "headTitle": "Minister",
-      "summary": "Business registration and market regulation.",
-      "body": "",
-      "discord": "",
-      "link": ""
-    },
-    {
-      "id": "sta",
-      "group": "Directly Under the State Council",
-      "name": "State Taxation Administration",
-      "nameZh": "国家税务总局",
-      "abbr": "STA",
-      "head": "",
-      "headTitle": "Commissioner",
-      "summary": "Taxation.",
       "body": "",
       "discord": "",
       "link": ""
