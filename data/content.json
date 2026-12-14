@@ -14,7 +14,14 @@
     "gameLink": "",
     "noticeEnabled": false,
     "noticeText": "",
-    "footerNote": "Maintained by the General Office of the State Council."
+    "footerNote": "Maintained by the General Office of the State Council.",
+    "defaultMinistryLogoSrc": "assets/uploads/1797272925783-government-original.png",
+    "defaultMinistryLogo": "assets/uploads/1797272925783-government.png",
+    "defaultMinistryLogoCrop": {
+      "x": 0.023809523809523808,
+      "y": 0.023809523809523808,
+      "z": 1.05
+    }
   },
   "stats": [
     {
