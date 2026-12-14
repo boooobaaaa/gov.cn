@@ -1,0 +1,147 @@
+{
+  "site": {
+    "shortName": "PRC",
+    "nationName": "People's Republic of China",
+    "nationNameZh": "中华人民共和国",
+    "portalName": "Central People's Government Portal",
+    "portalNameZh": "中央人民政府门户网站",
+    "tagline": "Serving the people of the Republic across the Roblox community.",
+    "disclaimer": "A Roblox roleplay community. Not affiliated with the Government of the People's Republic of China.",
+    "capital": "Beijing",
+    "founded": "2026",
+    "discordInvite": "",
+    "robloxGroup": "",
+    "gameLink": "",
+    "noticeEnabled": false,
+    "noticeText": "",
+    "footerNote": "Maintained by the General Office of the State Council."
+  },
+  "stats": [
+    { "label": "Citizens", "value": "0" },
+    { "label": "Diplomatic Partners", "value": "auto" },
+    { "label": "Embassies", "value": "auto" },
+    { "label": "Laws in Force", "value": "auto" }
+  ],
+  "portals": [
+    { "name": "National People's Congress", "nameZh": "全国人民代表大会", "link": "#/government" },
+    { "name": "State Council", "nameZh": "国务院", "link": "#/departments" },
+    { "name": "Ministry of Foreign Affairs", "nameZh": "外交部", "link": "#/mofa" },
+    { "name": "National Immigration Administration", "nameZh": "国家移民管理局", "link": "#/immigration" },
+    { "name": "National Database of Laws and Regulations", "nameZh": "国家法律法规数据库", "link": "#/documents" },
+    { "name": "People's Liberation Army", "nameZh": "中国人民解放军", "link": "" }
+  ],
+  "leadership": [
+    { "id": "l1", "title": "President of the People's Republic of China", "titleZh": "中华人民共和国主席", "name": "Vacant", "roblox": "", "image": "" },
+    { "id": "l2", "title": "Vice President of the People's Republic of China", "titleZh": "中华人民共和国副主席", "name": "Vacant", "roblox": "", "image": "" },
+    { "id": "l3", "title": "Premier of the State Council", "titleZh": "国务院总理", "name": "Vacant", "roblox": "", "image": "" },
+    { "id": "l4", "title": "Chairman of the NPC Standing Committee", "titleZh": "全国人民代表大会常务委员会委员长", "name": "Vacant", "roblox": "", "image": "" },
+    { "id": "l5", "title": "Chairman of the Central Military Commission", "titleZh": "中央军事委员会主席", "name": "Vacant", "roblox": "", "image": "" },
+    { "id": "l6", "title": "Chairman of the CPPCC National Committee", "titleZh": "中国人民政治协商会议全国委员会主席", "name": "Vacant", "roblox": "", "image": "" },
+    { "id": "l7", "title": "Director of the National Supervisory Commission", "titleZh": "国家监察委员会主任", "name": "Vacant", "roblox": "", "image": "" },
+    { "id": "l8", "title": "President of the Supreme People's Court", "titleZh": "最高人民法院院长", "name": "Vacant", "roblox": "", "image": "" },
+    { "id": "l9", "title": "Procurator-General of the Supreme People's Procuratorate", "titleZh": "最高人民检察院检察长", "name": "Vacant", "roblox": "", "image": "" },
+    { "id": "l10", "title": "Minister of Foreign Affairs", "titleZh": "外交部部长", "name": "Vacant", "roblox": "", "image": "" }
+  ],
+  "institutions": [
+    { "id": "npc", "name": "National People's Congress", "nameZh": "全国人民代表大会", "abbr": "NPC", "role": "Highest organ of state power and national legislature.", "head": "", "link": "" },
+    { "id": "npcsc", "name": "Standing Committee of the National People's Congress", "nameZh": "全国人民代表大会常务委员会", "abbr": "NPCSC", "role": "Permanent body of the NPC; enacts and interprets laws between sessions.", "head": "", "link": "" },
+    { "id": "pres", "name": "President of the People's Republic of China", "nameZh": "中华人民共和国主席", "abbr": "", "role": "Head of state.", "head": "", "link": "" },
+    { "id": "sc", "name": "State Council", "nameZh": "国务院", "abbr": "", "role": "Central People's Government; highest organ of state administration.", "head": "", "link": "#/departments" },
+    { "id": "cmc", "name": "Central Military Commission", "nameZh": "中央军事委员会", "abbr": "CMC", "role": "Directs the armed forces.", "head": "", "link": "" },
+    { "id": "nsc", "name": "National Supervisory Commission", "nameZh": "国家监察委员会", "abbr": "NSC", "role": "Highest supervisory organ of the state.", "head": "", "link": "" },
+    { "id": "spc", "name": "Supreme People's Court", "nameZh": "最高人民法院", "abbr": "SPC", "role": "Highest judicial organ.", "head": "", "link": "" },
+    { "id": "spp", "name": "Supreme People's Procuratorate", "nameZh": "最高人民检察院", "abbr": "SPP", "role": "Highest procuratorial organ.", "head": "", "link": "" },
+    { "id": "cppcc", "name": "Chinese People's Political Consultative Conference", "nameZh": "中国人民政治协商会议", "abbr": "CPPCC", "role": "National political advisory body.", "head": "", "link": "" }
+  ],
+  "departments": [
+    { "id": "mfa", "group": "Constituent Department", "name": "Ministry of Foreign Affairs", "nameZh": "外交部", "abbr": "MFA", "head": "", "headTitle": "Minister", "summary": "Conducts the foreign relations of the state.", "body": "", "discord": "", "link": "#/mofa" },
+    { "id": "mnd", "group": "Constituent Department", "name": "Ministry of National Defense", "nameZh": "国防部", "abbr": "MND", "head": "", "headTitle": "Minister", "summary": "National defense and military affairs.", "body": "", "discord": "", "link": "" },
+    { "id": "ndrc", "group": "Constituent Department", "name": "National Development and Reform Commission", "nameZh": "国家发展和改革委员会", "abbr": "NDRC", "head": "", "headTitle": "Chairman", "summary": "Economic planning and development policy.", "body": "", "discord": "", "link": "" },
+    { "id": "moe", "group": "Constituent Department", "name": "Ministry of Education", "nameZh": "教育部", "abbr": "MOE", "head": "", "headTitle": "Minister", "summary": "Education and training.", "body": "", "discord": "", "link": "" },
+    { "id": "most", "group": "Constituent Department", "name": "Ministry of Science and Technology", "nameZh": "科学技术部", "abbr": "MOST", "head": "", "headTitle": "Minister", "summary": "Science and technology development.", "body": "", "discord": "", "link": "" },
+    { "id": "miit", "group": "Constituent Department", "name": "Ministry of Industry and Information Technology", "nameZh": "工业和信息化部", "abbr": "MIIT", "head": "", "headTitle": "Minister", "summary": "Industry, telecommunications and the internet.", "body": "", "discord": "", "link": "" },
+    { "id": "neac", "group": "Constituent Department", "name": "National Ethnic Affairs Commission", "nameZh": "国家民族事务委员会", "abbr": "NEAC", "head": "", "headTitle": "Minister", "summary": "Ethnic affairs.", "body": "", "discord": "", "link": "" },
+    { "id": "mps", "group": "Constituent Department", "name": "Ministry of Public Security", "nameZh": "公安部", "abbr": "MPS", "head": "", "headTitle": "Minister", "summary": "Policing and public order. Administers the National Immigration Administration.", "body": "", "discord": "", "link": "" },
+    { "id": "mss", "group": "Constituent Department", "name": "Ministry of State Security", "nameZh": "国家安全部", "abbr": "MSS", "head": "", "headTitle": "Minister", "summary": "State security.", "body": "", "discord": "", "link": "" },
+    { "id": "mca", "group": "Constituent Department", "name": "Ministry of Civil Affairs", "nameZh": "民政部", "abbr": "MCA", "head": "", "headTitle": "Minister", "summary": "Civil registration, social organizations and welfare.", "body": "", "discord": "", "link": "" },
+    { "id": "moj", "group": "Constituent Department", "name": "Ministry of Justice", "nameZh": "司法部", "abbr": "MOJ", "head": "", "headTitle": "Minister", "summary": "Legal administration and the rule of law.", "body": "", "discord": "", "link": "" },
+    { "id": "mof", "group": "Constituent Department", "name": "Ministry of Finance", "nameZh": "财政部", "abbr": "MOF", "head": "", "headTitle": "Minister", "summary": "Public finance and the state budget.", "body": "", "discord": "", "link": "" },
+    { "id": "mohrss", "group": "Constituent Department", "name": "Ministry of Human Resources and Social Security", "nameZh": "人力资源和社会保障部", "abbr": "MOHRSS", "head": "", "headTitle": "Minister", "summary": "Employment and social security.", "body": "", "discord": "", "link": "" },
+    { "id": "mnr", "group": "Constituent Department", "name": "Ministry of Natural Resources", "nameZh": "自然资源部", "abbr": "MNR", "head": "", "headTitle": "Minister", "summary": "Land, resources and surveying.", "body": "", "discord": "", "link": "" },
+    { "id": "mee", "group": "Constituent Department", "name": "Ministry of Ecology and Environment", "nameZh": "生态环境部", "abbr": "MEE", "head": "", "headTitle": "Minister", "summary": "Environmental protection.", "body": "", "discord": "", "link": "" },
+    { "id": "mohurd", "group": "Constituent Department", "name": "Ministry of Housing and Urban-Rural Development", "nameZh": "住房和城乡建设部", "abbr": "MOHURD", "head": "", "headTitle": "Minister", "summary": "Housing, construction and urban planning.", "body": "", "discord": "", "link": "" },
+    { "id": "mot", "group": "Constituent Department", "name": "Ministry of Transport", "nameZh": "交通运输部", "abbr": "MOT", "head": "", "headTitle": "Minister", "summary": "Roads, waterways and civil transport.", "body": "", "discord": "", "link": "" },
+    { "id": "mwr", "group": "Constituent Department", "name": "Ministry of Water Resources", "nameZh": "水利部", "abbr": "MWR", "head": "", "headTitle": "Minister", "summary": "Water resources.", "body": "", "discord": "", "link": "" },
+    { "id": "mara", "group": "Constituent Department", "name": "Ministry of Agriculture and Rural Affairs", "nameZh": "农业农村部", "abbr": "MARA", "head": "", "headTitle": "Minister", "summary": "Agriculture and rural development.", "body": "", "discord": "", "link": "" },
+    { "id": "mofcom", "group": "Constituent Department", "name": "Ministry of Commerce", "nameZh": "商务部", "abbr": "MOFCOM", "head": "", "headTitle": "Minister", "summary": "Domestic and foreign trade.", "body": "", "discord": "", "link": "" },
+    { "id": "mct", "group": "Constituent Department", "name": "Ministry of Culture and Tourism", "nameZh": "文化和旅游部", "abbr": "MCT", "head": "", "headTitle": "Minister", "summary": "Culture, arts and tourism.", "body": "", "discord": "", "link": "" },
+    { "id": "nhc", "group": "Constituent Department", "name": "National Health Commission", "nameZh": "国家卫生健康委员会", "abbr": "NHC", "head": "", "headTitle": "Minister", "summary": "Public health.", "body": "", "discord": "", "link": "" },
+    { "id": "mva", "group": "Constituent Department", "name": "Ministry of Veterans Affairs", "nameZh": "退役军人事务部", "abbr": "MVA", "head": "", "headTitle": "Minister", "summary": "Veterans' services.", "body": "", "discord": "", "link": "" },
+    { "id": "mem", "group": "Constituent Department", "name": "Ministry of Emergency Management", "nameZh": "应急管理部", "abbr": "MEM", "head": "", "headTitle": "Minister", "summary": "Disaster response and work safety.", "body": "", "discord": "", "link": "" },
+    { "id": "pbc", "group": "Constituent Department", "name": "People's Bank of China", "nameZh": "中国人民银行", "abbr": "PBC", "head": "", "headTitle": "Governor", "summary": "Central bank.", "body": "", "discord": "", "link": "" },
+    { "id": "nao", "group": "Constituent Department", "name": "National Audit Office", "nameZh": "审计署", "abbr": "NAO", "head": "", "headTitle": "Auditor-General", "summary": "State audit.", "body": "", "discord": "", "link": "" },
+    { "id": "gacc", "group": "Directly Under the State Council", "name": "General Administration of Customs", "nameZh": "海关总署", "abbr": "GACC", "head": "", "headTitle": "Minister", "summary": "Customs and border trade.", "body": "", "discord": "", "link": "" },
+    { "id": "samr", "group": "Directly Under the State Council", "name": "State Administration for Market Regulation", "nameZh": "国家市场监督管理总局", "abbr": "SAMR", "head": "", "headTitle": "Minister", "summary": "Business registration and market regulation.", "body": "", "discord": "", "link": "" },
+    { "id": "sta", "group": "Directly Under the State Council", "name": "State Taxation Administration", "nameZh": "国家税务总局", "abbr": "STA", "head": "", "headTitle": "Commissioner", "summary": "Taxation.", "body": "", "discord": "", "link": "" },
+    { "id": "xinhua", "group": "Directly Under the State Council", "name": "Xinhua News Agency", "nameZh": "新华通讯社", "abbr": "Xinhua", "head": "", "headTitle": "President", "summary": "State news agency.", "body": "", "discord": "", "link": "#/news" },
+    { "id": "nia", "group": "National Administration", "name": "National Immigration Administration", "nameZh": "国家移民管理局", "abbr": "NIA", "head": "", "headTitle": "Commissioner", "summary": "Visas, residence permits, border control and naturalization. Administered by the Ministry of Public Security.", "body": "", "discord": "", "link": "#/immigration" },
+    { "id": "ncpa", "group": "National Administration", "name": "National Public Complaints and Proposals Administration", "nameZh": "国家信访局", "abbr": "NPCPA", "head": "", "headTitle": "Director", "summary": "Letters and visits from the public.", "body": "", "discord": "", "link": "#/petitions" }
+  ],
+  "news": [
+    { "id": "n1", "title": "Central People's Government Portal goes live", "date": "2026-12-14", "category": "Announcement", "source": "General Office of the State Council", "summary": "The official portal of the Central People's Government is now online.", "body": "The General Office of the State Council announced today the launch of the official government portal.\n\nCitizens and foreign nationals can now access immigration services, official documents and diplomatic records in one place.", "image": "", "pinned": true }
+  ],
+  "documents": [
+    { "id": "d1", "title": "Constitution of the People's Republic of China", "code": "CONST-2026", "type": "Constitution", "date": "2026-01-01", "status": "In Force", "body": "## Preamble\n\nReplace this text with the Constitution adopted by your National People's Congress.\n\n## Chapter I — General Principles\n\n**Article 1.** Edit in the admin console.", "link": "" }
+  ],
+  "mofa": {
+    "minister": "Vacant",
+    "spokesperson": "Vacant",
+    "homeCountries": ["China"],
+    "relations": [
+      { "id": "r1", "nation": "Sample Nation", "country": "Brazil", "status": "Diplomatic Relations", "since": "2026-12-14", "ourEmbassy": true, "theirEmbassy": false, "consulate": false, "ambassador": "", "discord": "", "entryRule": "Visa required", "entryDays": "", "lat": "", "lng": "", "notes": "Sample entry — edit or delete in the admin console." }
+    ],
+    "archive": [
+      { "id": "a1", "code": "MFA-2026-001", "title": "Joint Communiqué on the Establishment of Diplomatic Relations", "category": "Joint Communiqué", "target": "Sample Nation", "date": "2026-12-14", "body": "Sample document. Replace in the admin console.", "link": "" }
+    ]
+  },
+  "immigration": {
+    "endpointMode": "none",
+    "webhookUrl": "",
+    "apiBase": "",
+    "interviewLink": "",
+    "supportLink": "",
+    "sponsorLink": "",
+    "quizPassMark": 4,
+    "stages": [
+      { "key": "visa", "step": "Stage 1", "name": "Visa", "nameZh": "签证", "summary": "Short-term entry for tourism, business, exchanges or official duties.", "requirements": "Linked Roblox account and arrival details.", "time": "1–3 days", "fee": "Free" },
+      { "key": "residence", "step": "Stage 2", "name": "Foreigner's Residence Permit", "nameZh": "外国人居留许可", "summary": "Long-term residence to live and work in the Republic. Grants the Resident rank.", "requirements": "Pass the short Knowledge Test.", "time": "Up to 5 days, or instant with a Fast-Track Code", "fee": "Free" },
+      { "key": "naturalization", "step": "Stage 3", "name": "Naturalization", "nameZh": "加入中国国籍", "summary": "Full nationality with a Resident Identity Card, the right to vote, stand for the NPC and hold public office.", "requirements": "Active Residence Permit, a Guarantor and an interview.", "time": "Up to 14 days", "fee": "Free" }
+    ],
+    "visaTypes": [
+      { "code": "L", "name": "Tourist Visa", "nameZh": "旅游签证", "purpose": "Tourism and family visits", "duration": "30 days" },
+      { "code": "M", "name": "Business Visa", "nameZh": "商贸签证", "purpose": "Commercial and trade activities", "duration": "60 days" },
+      { "code": "F", "name": "Exchange Visa", "nameZh": "访问签证", "purpose": "Exchanges, visits and study tours", "duration": "30 days" },
+      { "code": "J", "name": "Journalist Visa", "nameZh": "记者签证", "purpose": "Foreign press and media", "duration": "90 days" },
+      { "code": "Z", "name": "Work Visa", "nameZh": "工作签证", "purpose": "Employment in the Republic", "duration": "90 days" },
+      { "code": "WJ", "name": "Diplomatic Visa", "nameZh": "外交签证", "purpose": "Diplomats and heads of delegation", "duration": "Duration of mission" },
+      { "code": "GW", "name": "Service Visa", "nameZh": "公务签证", "purpose": "Official government business", "duration": "Duration of mission" }
+    ],
+    "permitTypes": ["Work", "Study", "Journalist", "Family Reunion", "Private Affairs"],
+    "rules": [
+      { "title": "People's Liberation Army & People's Armed Police Fast-Track", "body": "Recruits receive an 8-character Fast-Track Code from their commanding officer. Entering it on the Residence Permit form grants immediate approval." },
+      { "title": "Guarantors", "body": "Naturalization applicants must name an existing citizen as Guarantor. Your guarantor is contacted on Discord to confirm before review." },
+      { "title": "Interviews", "body": "After initial checks, naturalization applicants are invited to book an interview with an immigration officer." }
+    ],
+    "quiz": [
+      { "q": "What is the national legislature called?", "options": ["National People's Congress", "Senate", "Parliament", "Diet"], "answer": 0 },
+      { "q": "Which body handles visas and residence permits?", "options": ["Ministry of Commerce", "National Immigration Administration", "People's Bank of China", "Ministry of Education"], "answer": 1 },
+      { "q": "What is the capital of the Republic?", "options": ["Shanghai", "Guangzhou", "Beijing", "Shenzhen"], "answer": 2 },
+      { "q": "Who is the head of government?", "options": ["The President", "The Chairman of the NPC Standing Committee", "The Minister of Foreign Affairs", "The Premier of the State Council"], "answer": 3 }
+    ]
+  },
+  "petitions": {
+    "enabled": true,
+    "webhookUrl": "",
+    "categories": ["Complaint", "Proposal", "Report of Misconduct", "Request for Assistance", "Other"]
+  }
+}
