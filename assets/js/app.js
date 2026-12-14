@@ -376,7 +376,7 @@
 
       ${grouped.map(([t, list], gi) => `<section class="sec ${gi % 2 === 0 ? 'alt' : ''}"><div class="wrap">
         ${secHead(TYPE_HEAD[t][0], TYPE_HEAD[t][1], list.length === 4 ? TYPE_HEAD[t][2] : TYPE_HEAD[t][0])}
-        <div class="grid-${list.length === 4 ? 4 : 3}">${list.map(branchCard).join('')}</div>
+        <div class="grid-${list.length % 2 === 0 && list.length <= 4 ? 2 : 3}">${list.map(branchCard).join('')}</div>
       </div></section>`).join('')}
 
       ${m.enlistLink ? `<section class="sec"><div class="wrap"><div class="mofa-teaser"><div class="bd"><div class="tag dark" style="align-self:flex-start">征兵 · Recruitment</div>
@@ -385,10 +385,9 @@
     };
   }
 
-  const branchCard = (b) => `<a class="card branch-card" href="#/military/${esc(b.id)}">
-      <div class="bn" style="background:linear-gradient(135deg, ${esc(b.color || '#3A050D')}, #0b0c10)">${b.banner ? `<img class="cover" src="${esc(U.src(b.banner))}" alt="" loading="lazy">` : `<span class="glyph">${glyph(b)}</span>`}
-        <div class="em">${b.emblem ? `<img src="${esc(U.src(b.emblem))}" alt="">` : `<b>${esc(b.abbr || '')}</b>`}</div></div>
-      <div class="bd"><span class="tag gray">${esc(U.title(b.type || 'Other'))}</span><h3>${esc(b.name)}</h3><div class="zh">${esc(b.nameZh)}</div>${b.summary ? `<p>${esc(b.summary)}</p>` : ''}</div></a>`;
+  const branchCard = (b) => `<a class="card dept" href="#/military/${esc(b.id)}">
+      <div class="ab${b.emblem ? ' has-logo' : ''}" style="${b.emblem ? '' : `background:linear-gradient(140deg, ${esc(b.color || '#C8102E')}, #0d0f14)`}">${b.emblem ? `<img src="${esc(U.src(b.emblem))}" alt="">` : glyph(b)}</div>
+      <div><div class="nm">${esc(b.name)}</div><div class="zh">${esc(b.nameZh)}${b.abbr ? ` · ${esc(b.abbr)}` : ''}</div></div></a>`;
 
   function branchPage(id) {
     const m = MIL();
@@ -418,7 +417,7 @@
         <div class="grid-3">${topUnits.map((u) => unitCard(u, b)).join('')}</div></div></section>` : ''}
       ${L.length ? `<section class="sec alt"><div class="wrap">${secHead('Leadership', '领导', 'Branch Command')}${tiersHtml([L.slice(0, 1).map((p) => orgNode(p)), L.slice(1).map((p) => orgNode(p))])}</div></section>` : ''}
       ${others.length ? `<section class="sec"><div class="wrap">${secHead(PLA, '中国人民解放军', 'Other Branches', ['#/military', 'All Branches'])}
-        <div class="grid-4">${others.slice(0, 4).map(branchCard).join('')}</div></div></section>` : ''}`
+        <div class="grid-3">${others.slice(0, 6).map(branchCard).join('')}</div></div></section>` : ''}`
     };
   }
 
