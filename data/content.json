@@ -842,7 +842,7 @@
         "motto": "",
         "founded": "",
         "body": "",
-        "banner": "",
+        "banner": "assets/uploads/1797273867936-image.jpg",
         "emblem": "assets/uploads/1797271814137-plagf.png",
         "discord": "",
         "robloxGroup": "",
@@ -886,6 +886,12 @@
           "x": 0.02830188679245285,
           "y": 0.02830188679245285,
           "z": 1.06
+        },
+        "bannerSrc": "assets/uploads/1797273867936-image-original.png",
+        "bannerCrop": {
+          "x": 0,
+          "y": 0.18673911922442243,
+          "z": 1
         }
       },
       {
