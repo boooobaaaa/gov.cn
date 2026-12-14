@@ -243,7 +243,14 @@
       "summary": "Conducts the foreign relations of the state.",
       "body": "",
       "discord": "",
-      "link": "https://www.roblox.com/communities/35024128/in-stry-of-Foreign-Affairs#!/about"
+      "link": "https://www.roblox.com/communities/35024128/in-stry-of-Foreign-Affairs#!/about",
+      "logoSrc": "assets/uploads/1797271891039-government-original.png",
+      "logo": "assets/uploads/1797271891039-government.png",
+      "logoCrop": {
+        "x": 0.023809523809523808,
+        "y": 0.023809523809523808,
+        "z": 1.05
+      }
     },
     {
       "id": "mnd",
@@ -256,7 +263,14 @@
       "summary": "National defense and military affairs.",
       "body": "",
       "discord": "",
-      "link": ""
+      "link": "",
+      "logoSrc": "assets/uploads/1797271914670-government-original.png",
+      "logo": "assets/uploads/1797271914670-government.png",
+      "logoCrop": {
+        "x": 0.023809523809523808,
+        "y": 0.023809523809523808,
+        "z": 1.05
+      }
     },
     {
       "id": "ndrc",
@@ -336,11 +350,11 @@
       "discord": "",
       "link": "https://www.roblox.com/communities/34814034/in-stry-of-Public-Security#!/about",
       "logoSrc": "assets/uploads/1797271212427-publicsecurity-original.png",
-      "logo": "assets/uploads/1797271212427-publicsecurity.png",
+      "logo": "assets/uploads/1797271926386-publicsecurity.png",
       "logoCrop": {
-        "x": 0,
-        "y": 0,
-        "z": 1
+        "x": 0.023809523809523808,
+        "y": 0.023809523809523808,
+        "z": 1.05
       }
     },
     {
@@ -356,11 +370,11 @@
       "discord": "",
       "link": "https://www.roblox.com/communities/34814041/in-stry-of-State-Security#!/about",
       "logoSrc": "assets/uploads/1797271228390-moss-original.png",
-      "logo": "assets/uploads/1797271228390-moss.png",
+      "logo": "assets/uploads/1797271934731-moss.png",
       "logoCrop": {
-        "x": 0,
-        "y": 0,
-        "z": 1
+        "x": 0.019230769230769267,
+        "y": 0.019230769230769267,
+        "z": 1.04
       }
     },
     {
@@ -389,11 +403,11 @@
       "discord": "",
       "link": "https://www.roblox.com/communities/476798350/in-stry-of-Just-ce#!/about",
       "logoSrc": "assets/uploads/1797271235104-mojust-original.png",
-      "logo": "assets/uploads/1797271235104-mojust.png",
+      "logo": "assets/uploads/1797271943494-mojust.png",
       "logoCrop": {
-        "x": 0,
-        "y": 0,
-        "z": 1
+        "x": 0.03271028037383182,
+        "y": 0.03271028037383182,
+        "z": 1.07
       }
     },
     {
@@ -524,7 +538,14 @@
       "summary": "Culture, arts and tourism.",
       "body": "",
       "discord": "",
-      "link": ""
+      "link": "",
+      "logoSrc": "assets/uploads/1797271960998-government-original.png",
+      "logo": "assets/uploads/1797271960998-government.png",
+      "logoCrop": {
+        "x": 0.02830188679245285,
+        "y": 0.02830188679245285,
+        "z": 1.06
+      }
     },
     {
       "id": "nhc",
@@ -954,7 +975,7 @@
         "summary": "",
         "body": "",
         "banner": "",
-        "emblem": "assets/uploads/1797271718573-airborne.png",
+        "emblem": "assets/uploads/1797271856882-airborne.png",
         "discord": "",
         "robloxGroup": "",
         "enlistLink": "",
@@ -962,9 +983,9 @@
         "gallery": [],
         "emblemSrc": "assets/uploads/1797271718573-airborne-original.png",
         "emblemCrop": {
-          "x": 0,
-          "y": 0,
-          "z": 1
+          "x": 0.023809523809523808,
+          "y": 0.023809523809523808,
+          "z": 1.05
         }
       }
     ],
@@ -1036,7 +1057,7 @@
         "founded": "",
         "body": "",
         "banner": "",
-        "emblem": "assets/uploads/1797271149290-plagf.png",
+        "emblem": "assets/uploads/1797271814137-plagf.png",
         "discord": "",
         "robloxGroup": "",
         "enlistLink": "",
@@ -1076,9 +1097,9 @@
         "summary": "Land operations.",
         "emblemSrc": "assets/uploads/1797271149290-plagf-original.png",
         "emblemCrop": {
-          "x": 0,
-          "y": 0,
-          "z": 1
+          "x": 0.02830188679245285,
+          "y": 0.02830188679245285,
+          "z": 1.06
         }
       },
       {
@@ -1086,7 +1107,7 @@
         "founded": "",
         "body": "",
         "banner": "",
-        "emblem": "assets/uploads/1797271178242-planf.png",
+        "emblem": "assets/uploads/1797271825607-planf.png",
         "discord": "",
         "robloxGroup": "",
         "enlistLink": "",
@@ -1126,9 +1147,9 @@
         "summary": "Maritime operations.",
         "emblemSrc": "assets/uploads/1797271178242-planf-original.png",
         "emblemCrop": {
-          "x": 0,
-          "y": 0,
-          "z": 1
+          "x": 0.023809523809523808,
+          "y": 0.023809523809523808,
+          "z": 1.05
         }
       },
       {
@@ -1136,7 +1157,7 @@
         "founded": "",
         "body": "",
         "banner": "",
-        "emblem": "assets/uploads/1797271187885-plaaf.png",
+        "emblem": "assets/uploads/1797271844272-plaaf.png",
         "discord": "",
         "robloxGroup": "",
         "enlistLink": "",
@@ -1176,9 +1197,9 @@
         "summary": "Air operations and air defense.",
         "emblemSrc": "assets/uploads/1797271187885-plaaf-original.png",
         "emblemCrop": {
-          "x": 0,
-          "y": 0,
-          "z": 1
+          "x": 0.02830188679245285,
+          "y": 0.02830188679245285,
+          "z": 1.06
         }
       },
       {
