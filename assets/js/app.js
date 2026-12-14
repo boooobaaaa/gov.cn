@@ -422,10 +422,16 @@
   }
 
 
-  const unitCard = (u, b) => `<a class="card branch-card" href="#/military/${esc(b.id)}/${esc(u.id)}">
-      <div class="bn" style="background:linear-gradient(135deg, ${esc(b.color || '#3A050D')}, #0b0c10)">${u.banner ? `<img class="cover" src="${esc(U.src(u.banner))}" alt="" loading="lazy">` : u.nameZh ? `<span class="glyph">${esc(u.nameZh.replace(/^中国人民解放军/, '').slice(0, 1))}</span>` : ''}
-        ${u.emblem || u.abbr ? `<div class="em">${u.emblem ? `<img src="${esc(U.src(u.emblem))}" alt="">` : `<b>${esc(u.abbr.slice(0, 7))}</b>`}</div>` : ''}</div>
-      <div class="bd"><span class="tag gray">${esc(U.title(u.type || 'Unit'))}</span><h3>${esc(u.name)}</h3>${u.nameZh ? `<div class="zh">${esc(u.nameZh)}</div>` : ''}${u.summary ? `<p>${esc(u.summary)}</p>` : ''}</div></a>`;
+  const unitCard = (u, b) => {
+    // Badge: short designation > unit number > Chinese character > initials
+    const zh = (u.nameZh || '').replace(/^中国人民(解放军|武装警察部队)?/, '');
+    const num = ((u.name || '').match(/^\d+/) || zh.match(/^第?(\d+)/) || [])[1] || ((u.name || '').match(/^\d+/) || [])[0];
+    const g = esc((u.abbr && u.abbr.length <= 4 ? u.abbr : '') || num || zh.replace(/^第/, '').slice(0, 1) ||
+      (u.name || '?').split(/\s+/).filter((w) => /^[A-Za-z]/.test(w) && !/^(of|the|and)$/i.test(w)).map((w) => w[0].toUpperCase()).join('').slice(0, 2) || '?');
+    return `<a class="card dept" href="#/military/${esc(b.id)}/${esc(u.id)}">
+      <div class="ab${u.emblem ? ' has-logo' : ''}" style="${u.emblem ? '' : `background:linear-gradient(140deg, ${esc(b.color || '#C8102E')}, #0d0f14)`}">${u.emblem ? `<img src="${esc(U.src(u.emblem))}" alt="">` : `<span style="${/^[\x00-\x7F]+$/.test(g) ? 'font-family:var(--sans);font-size:14px' : ''}">${g}</span>`}</div>
+      <div><div class="nm">${esc(u.name)}</div><div class="zh">${[u.nameZh ? esc(u.nameZh) : '', esc(U.title(u.type || 'Unit')), u.abbr ? esc(u.abbr) : ''].filter(Boolean).join(' · ')}</div></div></a>`;
+  };
 
   function unitPage(bid, uid) {
     const m = MIL();
