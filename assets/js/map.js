@@ -67,11 +67,16 @@
     // Prefer the mainland feature for countries split into several features
     ['dk', 'fr', 'us'].forEach((c) => { const f = features.find((x) => x.code === c && Countries.get(c).n === x.id); if (f) featByCode.set(c, f); });
     const homeFeats = [...homeSet].map((c) => featByCode.get(c)).filter(Boolean);
-    const homePt = homeFeats.length ? d3.geoCentroid(homeFeats[0]) : [104, 35];
+    const capOf = (code) => { const c = Countries.get(code); return c && c.p ? [c.p[1], c.p[0]] : null; };
+    const homeCode = [...homeSet][0];
+    const homePt = capOf(homeCode) || (homeFeats.length ? d3.geoCentroid(homeFeats[0]) : [116.4, 39.9]);
 
     const relPoint = (r) => {
       if (r.lat !== '' && r.lng !== '' && r.lat != null && r.lng != null && !isNaN(+r.lat) && !isNaN(+r.lng)) return [+r.lng, +r.lat];
-      const f = featByCode.get(Countries.resolve(r.country));
+      const code = Countries.resolve(r.country);
+      const cap = capOf(code);
+      if (cap) return cap;
+      const f = featByCode.get(code);
       return f ? d3.geoCentroid(f) : null;
     };
 
@@ -121,16 +126,15 @@
       if (!p) return;
       const xy = proj(p);
       if (!xy) return;
-      const onMap = featByCode.has(Countries.resolve(r.country));
       const emb = r.ourEmbassy || r.theirEmbassy;
-      if (!emb && onMap && (r.lat === '' || r.lat == null)) return;
       const grp = pinG.append('g').attr('class', 'pin').attr('transform', `translate(${xy[0]},${xy[1]})`);
-      grp.append('circle').attr('r', 5.5).attr('fill', emb ? '#FFDE00' : colorOf(r.status)).attr('stroke', o.dark ? '#16181E' : '#fff').attr('stroke-width', 1.6);
+      grp.append('circle').attr('r', emb ? 5.5 : 4.2).attr('fill', emb ? '#FFDE00' : colorOf(r.status)).attr('stroke', o.dark ? '#16181E' : '#fff').attr('stroke-width', 1.6);
       if (emb) grp.append('circle').attr('r', 2).attr('fill', '#7A0A1C');
       grp.on('click', (ev) => { ev.stopPropagation(); select(r); })
         .on('mousemove', (ev) => {
           const [x, y] = d3.pointer(ev, el);
-          tip.innerHTML = `<b>${UI.flag(r.country)} ${U.esc(r.nation)}</b><span>${emb ? 'Embassy' : U.esc(r.status)}</span>`;
+          const cc = Countries.get(Countries.resolve(r.country));
+          tip.innerHTML = `<b>${UI.flag(r.country)} ${U.esc(r.nation)}</b><span>${emb ? 'Embassy' : U.esc(r.status)}${cc && cc.cap && (r.lat === '' || r.lat == null) ? ` · ${U.esc(cc.cap)}` : ''}</span>`;
           tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.opacity = 1;
         })
         .on('mouseleave', () => (tip.style.opacity = 0));

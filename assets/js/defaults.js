@@ -3,6 +3,7 @@ window.DEFAULTS = {
   military: {
     intro: "The People's Liberation Army is the armed force of the Republic, under the leadership and command of the Central Military Commission.",
     enlistLink: '',
+    units: [],
     command: [
       { id: 'c1', level: '1', title: 'Chairman of the Central Military Commission', titleZh: '中央军事委员会主席', name: 'Vacant', roblox: '', discord: '', image: '' },
       { id: 'c2', level: '2', title: 'Vice Chairman of the Central Military Commission', titleZh: '中央军事委员会副主席', name: 'Vacant', roblox: '', discord: '', image: '' },

@@ -221,10 +221,9 @@
       <section class="sec"><div class="wrap">
         <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="dq" placeholder="Search Ministries"></div></div>
         <div id="dlist">${Object.entries(groups).map(([g, ds]) => `<div class="dept-group" data-g><h3>${esc(U.title(g))}</h3><div class="grid-3">
-          ${ds.map((d) => `<a class="card min-card" data-s="${esc((d.name + ' ' + d.nameZh + ' ' + d.abbr).toLowerCase())}" href="#/ministries/${esc(d.id)}">
-            <div class="bn">${d.banner ? `<img src="${esc(U.src(d.banner))}" alt="" loading="lazy">` : `<span class="glyph">${esc(zhGlyph(d))}</span>`}</div>
-            <div class="bd"><div class="ab">${d.logo ? `<img src="${esc(U.src(d.logo))}" alt="">` : esc(zhGlyph(d))}</div>
-            <div><div class="nm">${esc(d.name)}</div><div class="zh">${esc(d.nameZh)}${d.abbr ? ` · ${esc(d.abbr)}` : ''}</div></div></div></a>`).join('')}
+          ${ds.map((d) => `<a class="card dept" data-s="${esc((d.name + ' ' + d.nameZh + ' ' + d.abbr).toLowerCase())}" href="#/ministries/${esc(d.id)}">
+            <div class="ab${d.logo ? ' has-logo' : ''}">${d.logo ? `<img src="${esc(U.src(d.logo))}" alt="">` : esc(zhGlyph(d))}</div>
+            <div><div class="nm">${esc(d.name)}</div><div class="zh">${esc(d.nameZh)}${d.abbr ? ` · ${esc(d.abbr)}` : ''}</div></div></a>`).join('')}
         </div></div>`).join('')}</div>
       </div></section>`,
       after() {
@@ -397,6 +396,8 @@
     const gal = (b.gallery || []).filter((g) => g.image);
     const others = (m.branches || []).filter((x) => x.id !== id);
     const enlist = b.enlistLink || m.enlistLink;
+    const units = (m.units || []).filter((u) => u.branch === b.id);
+    const topUnits = units.filter((u) => !u.parent || !units.some((x) => x.id === u.parent && x.id !== u.id));
     return {
       html: pageHero(b.name, b.nameZh, [['military', 'Armed Forces'], ['', b.abbr || b.name]], { bg: b.banner, logo: b.emblem, color: b.color, sub: b.motto }) + `
       ${gal.length ? `<section class="sec" style="padding-bottom:0"><div class="wrap">${sliderHtml(gal.map((g) => `<div class="sl-slide photo"><div class="bg" style="background-image:url('${esc(U.src(g.image))}')"></div>${g.caption ? `<div class="cap"><p>${esc(g.caption)}</p></div>` : ''}</div>`).join(''), 5000)}</div></section>` : ''}
@@ -411,9 +412,53 @@
           ${b.robloxGroup ? `<div><dt>Roblox Group</dt><dd><a class="link" href="${esc(U.safeUrl(b.robloxGroup))}" target="_blank" rel="noopener">Open ${icon('external')}</a></dd></div>` : ''}
         </dl>${enlist ? `<a class="btn btn-red" style="margin-top:20px;width:100%;justify-content:center" href="${esc(U.safeUrl(enlist))}" target="_blank" rel="noopener">${icon('shield')} Enlist</a>` : ''}</div></aside>
       </div></div>
+      ${topUnits.length ? `<section class="sec"><div class="wrap">${secHead('Order of Battle', '编制序列', 'Divisions & Units')}
+        <div class="grid-3">${topUnits.map((u) => unitCard(u, b)).join('')}</div></div></section>` : ''}
       ${L.length ? `<section class="sec alt"><div class="wrap">${secHead('Leadership', '领导', 'Branch Command')}${tiersHtml([L.slice(0, 1).map((p) => orgNode(p)), L.slice(1).map((p) => orgNode(p))])}</div></section>` : ''}
       ${others.length ? `<section class="sec"><div class="wrap">${secHead('Armed Forces', '中国人民解放军', 'Other Branches', ['#/military', 'All Branches'])}
         <div class="grid-4">${others.slice(0, 4).map(branchCard).join('')}</div></div></section>` : ''}`
+    };
+  }
+
+
+  const unitCard = (u, b) => `<a class="card branch-card" href="#/military/${esc(b.id)}/${esc(u.id)}">
+      <div class="bn" style="background:linear-gradient(135deg, ${esc(b.color || '#3A050D')}, #0b0c10)">${u.banner ? `<img class="cover" src="${esc(U.src(u.banner))}" alt="" loading="lazy">` : u.nameZh ? `<span class="glyph">${esc(u.nameZh.replace(/^中国人民解放军/, '').slice(0, 1))}</span>` : ''}
+        ${u.emblem || u.abbr ? `<div class="em">${u.emblem ? `<img src="${esc(U.src(u.emblem))}" alt="">` : `<b>${esc(u.abbr.slice(0, 7))}</b>`}</div>` : ''}</div>
+      <div class="bd"><span class="tag gray">${esc(U.title(u.type || 'Unit'))}</span><h3>${esc(u.name)}</h3>${u.nameZh ? `<div class="zh">${esc(u.nameZh)}</div>` : ''}${u.summary ? `<p>${esc(u.summary)}</p>` : ''}</div></a>`;
+
+  function unitPage(bid, uid) {
+    const m = MIL();
+    const b = (m.branches || []).find((x) => x.id === bid);
+    const all = m.units || [];
+    const u = all.find((x) => x.id === uid && x.branch === bid);
+    if (!b || !u) return notFound();
+    // parent chain for breadcrumbs
+    const chain = []; const seen = new Set([u.id]);
+    let p = all.find((x) => x.id === u.parent);
+    while (p && !seen.has(p.id)) { chain.unshift(p); seen.add(p.id); p = all.find((x) => x.id === p.parent); }
+    const subs = all.filter((x) => x.parent === u.id && x.id !== u.id);
+    const L = u.leaders || [];
+    const gal = (u.gallery || []).filter((g) => g.image);
+    const enlist = u.enlistLink || b.enlistLink || m.enlistLink;
+    const parent = chain[chain.length - 1];
+    return {
+      html: pageHero(u.name, u.nameZh, [['military', 'Armed Forces'], [`military/${b.id}`, b.abbr || b.name], ...chain.map((c) => [`military/${b.id}/${c.id}`, c.abbr || c.name]), ['', u.abbr || u.name]], { bg: u.banner, logo: u.emblem, color: b.color, sub: u.motto }) + `
+      ${gal.length ? `<section class="sec" style="padding-bottom:0"><div class="wrap">${sliderHtml(gal.map((g) => `<div class="sl-slide photo"><div class="bg" style="background-image:url('${esc(U.src(g.image))}')"></div>${g.caption ? `<div class="cap"><p>${esc(g.caption)}</p></div>` : ''}</div>`).join(''), 5000)}</div></section>` : ''}
+      <div class="wrap"><div class="article">
+        <div class="prose">${u.summary ? `<p style="font-size:19px;color:var(--ink)">${esc(u.summary)}</p>` : ''}${md(u.body)}</div>
+        <aside class="aside"><div class="card"><dl>
+          <div><dt>Type</dt><dd>${esc(U.title(u.type || 'Unit'))}</dd></div>
+          ${u.abbr ? `<div><dt>Designation</dt><dd>${esc(u.abbr)}</dd></div>` : ''}
+          <div><dt>Branch</dt><dd><a class="link" href="#/military/${esc(b.id)}">${esc(b.name)}</a></dd></div>
+          ${parent ? `<div><dt>Part Of</dt><dd><a class="link" href="#/military/${esc(b.id)}/${esc(parent.id)}">${esc(parent.name)}</a></dd></div>` : ''}
+          ${u.founded ? `<div><dt>Founded</dt><dd>${fmtDate(u.founded)}</dd></div>` : ''}
+          ${L[0] ? `<div><dt>${esc(L[0].title)}</dt><dd>${esc(L[0].name || 'Vacant')}${U.handles(L[0].roblox, L[0].discord)}</dd></div>` : ''}
+          ${u.discord ? `<div><dt>Discord Server</dt><dd><a class="link" href="${esc(U.safeUrl(u.discord))}" target="_blank" rel="noopener">Open ${icon('external')}</a></dd></div>` : ''}
+          ${u.robloxGroup ? `<div><dt>Roblox Group</dt><dd><a class="link" href="${esc(U.safeUrl(u.robloxGroup))}" target="_blank" rel="noopener">Open ${icon('external')}</a></dd></div>` : ''}
+        </dl>${enlist ? `<a class="btn btn-red" style="margin-top:20px;width:100%;justify-content:center" href="${esc(U.safeUrl(enlist))}" target="_blank" rel="noopener">${icon('shield')} Enlist</a>` : ''}</div></aside>
+      </div></div>
+      ${subs.length ? `<section class="sec"><div class="wrap">${secHead('Subordinate Units', '下属单位', 'Units Under Command')}<div class="grid-3">${subs.map((x) => unitCard(x, b)).join('')}</div></div></section>` : ''}
+      ${L.length ? `<section class="sec alt"><div class="wrap">${secHead('Leadership', '领导', 'Unit Command')}${tiersHtml([L.slice(0, 1).map((p2) => orgNode(p2)), L.slice(1).map((p2) => orgNode(p2))])}</div></section>` : ''}`
     };
   }
 
@@ -892,7 +937,7 @@
       case undefined: r = home(); break;
       case 'government': r = government(); break;
       case 'departments': case 'ministries': active = 'ministries'; r = b ? department(b) : departments(); break;
-      case 'military': r = b ? branchPage(b) : military(); break;
+      case 'military': r = c ? unitPage(b, c) : b ? branchPage(b) : military(); break;
       case 'news': r = b ? article((C.news || []).find((n) => n.id === b)) : news(); break;
       case 'documents': r = b ? documentPage(b) : documents(); break;
       case 'mofa': r = b === 'archive' && c ? archiveDoc(c) : mofa(b || ''); break;
@@ -909,6 +954,7 @@
     window.scrollTo(0, 0);
     const main = app.querySelector('main');
     if (main) main.classList.add('enter');
+    fitHeader();
     UI.slide(document.getElementById('mainnav'), 'nav');
     UI.slide(app.querySelector('.tabs'), 'tabs');
     if (r.after) r.after();
@@ -917,6 +963,17 @@
     UI.countUp(app);
     app.querySelectorAll('.slider').forEach(UI.slider);
   }
+
+  // Collapse the menu into the button only when the title and menu cannot both fit
+  function fitHeader() {
+    const h = app.querySelector('.header'); if (!h) return;
+    const w = h.querySelector('.wrap'), nav = h.querySelector('.mainnav');
+    h.classList.remove('collapse'); nav.classList.remove('open');
+    if (w.scrollWidth > w.clientWidth + 1) h.classList.add('collapse');
+  }
+  let fitT;
+  window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => { fitHeader(); UI.slide(document.getElementById('mainnav'), 'nav'); }, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHeader(); UI.slide(document.getElementById('mainnav'), 'nav'); });
 
   async function start() {
     try { C = await load(); } catch (e) {

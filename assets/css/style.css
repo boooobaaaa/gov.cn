@@ -398,10 +398,6 @@ select.inline, .toolbar select { width: auto; }
 
 /* Responsive */
 @media (max-width: 1260px) {
-  .mainnav { position: fixed; inset: 108px 0 auto 0; background: #fff; flex-direction: column; padding: 10px 16px 18px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); display: none; }
-  .mainnav.open { display: flex; animation: rise .2s ease both; }
-  .mainnav .ind { display: none; }
-  .menu-btn { display: grid; }
   .portals .grid { grid-template-columns: repeat(3, 1fr); }
   .portals a:nth-child(3n) { border-right: 0; }
   .portals a:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
@@ -636,11 +632,16 @@ a.card.rv.in:hover { transform: translateY(-2px); }
   .sl-slide .cap { padding: 28px; }
 }
 
-@media (max-width: 1480px) and (min-width: 1261px) {
-  .header .wrap { gap: 16px; }
-  .mainnav a { padding: 8px 8px; font-size: 13.5px; }
-  .brand-t .en { letter-spacing: .08em; font-size: 10.5px; }
-}
+/* Header: the full title never truncates; the menu collapses when it would not fit */
+.header .wrap { max-width: 1400px; }
+.brand { flex: none; }
+.brand-t .en { overflow: visible; text-overflow: clip; }
+.mainnav { flex: none; }
+.header.collapse .mainnav { position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; padding: 10px 16px 18px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); display: none; margin: 0; }
+.header.collapse .mainnav.open { display: flex; animation: rise .2s ease both; }
+.header.collapse .mainnav .ind { display: none; }
+.header.collapse .menu-btn { display: grid; }
+@media (max-width: 520px) { .brand-t .en { display: none; } }
 .org-heads .org-node { width: 100%; max-width: 220px; }
 @media (max-width: 600px) {
   .org-heads { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
@@ -648,3 +649,6 @@ a.card.rv.in:hover { transform: translateY(-2px); }
   .org-heads .org-node .av { width: 48px; height: 48px; }
   .org-heads .org-node .n { font-size: 15px; }
 }
+
+.dept .ab.has-logo { background: #fff; border: 1px solid var(--line); overflow: hidden; }
+.dept .ab img { width: 100%; height: 100%; object-fit: cover; }

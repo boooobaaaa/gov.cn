@@ -84,6 +84,18 @@
         blank: { title: '', titleZh: '', name: 'Vacant', roblox: '', discord: '', image: '' } }),
       F('gallery', 'Gallery', 'sublist', { item: 'Photo', fields: [F('image', 'Photo', 'image', { full: 1, crop: { r: 16 / 9, w: 1600 } }), F('caption', 'Caption', 'text', { full: 1 })], blank: { image: '', caption: '' } })],
       blank: () => ({ type: 'Service', name: 'New branch', nameZh: '', abbr: '', color: '#3B5B3F', motto: '', founded: '', summary: '', body: '', banner: '', emblem: '', discord: '', robloxGroup: '', enlistLink: '', leaders: [], gallery: [] }) },
+    { id: 'units', label: 'Divisions & Units', path: 'military.units', kind: 'list', title: (i) => i.name, sub: (i) => { const b = (draft.military?.branches || []).find((x) => x.id === i.branch); return `${b ? b.abbr || b.name : 'No Branch'} · ${U.title(i.type || 'Unit')}`; }, fields: [
+      F('branch', 'Branch', 'select', { o: () => (draft.military?.branches || []).map((b) => [b.id, b.abbr ? `${b.abbr} — ${b.name}` : b.name]) }),
+      F('parent', 'Part of', 'select', { o: () => [['', 'None (Directly Under Branch)'], ...(draft.military?.units || []).map((u) => [u.id, u.name || 'Untitled'])] }),
+      F('type', 'Type', 'select', { o: ['Group Army', 'Fleet', 'Base', 'Division', 'Brigade', 'Regiment', 'Battalion', 'Company', 'Wing', 'Squadron', 'Detachment', 'Academy', 'Unit', 'Other'] }),
+      F('abbr', 'Designation'), F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('motto', 'Motto'), F('founded', 'Founded', 'date'),
+      F('summary', 'Summary', 'textarea', { full: 1 }), F('body', 'Page content', 'markdown', { full: 1 }),
+      F('banner', 'Banner', 'image', { full: 1, crop: { r: 3, w: 1800 } }), F('emblem', 'Emblem', 'image', { full: 1, crop: { r: 1, w: 400, png: 1 } }),
+      F('discord', 'Discord server', 'url'), F('robloxGroup', 'Roblox group', 'url'), F('enlistLink', 'Enlistment link', 'url', { full: 1 }),
+      F('leaders', 'Leadership', 'sublist', { item: 'Leader', fields: [F('title', 'Title'), F('titleZh', 'Title (Chinese)'), F('name', 'Name', 'text', { full: 1 }), F('roblox', 'Roblox username'), F('discord', 'Discord username'), F('image', 'Portrait', 'image', { full: 1, crop: { r: 1, w: 500 } })],
+        blank: { title: 'Commander', titleZh: '司令员', name: 'Vacant', roblox: '', discord: '', image: '' } }),
+      F('gallery', 'Gallery', 'sublist', { item: 'Photo', fields: [F('image', 'Photo', 'image', { full: 1, crop: { r: 16 / 9, w: 1600 } }), F('caption', 'Caption', 'text', { full: 1 })], blank: { image: '', caption: '' } })],
+      blank: () => ({ branch: (draft.military?.branches || [])[0]?.id || '', parent: '', type: 'Brigade', abbr: '', name: 'New unit', nameZh: '', motto: '', founded: '', summary: '', body: '', banner: '', emblem: '', discord: '', robloxGroup: '', enlistLink: '', leaders: [], gallery: [] }) },
     { id: 'news', grp: 'Publications', label: 'Press Releases', path: 'news', kind: 'list', title: (i) => i.title, sub: (i) => i.date, fields: [
       F('title', 'Title', 'text', { full: 1 }), F('date', 'Date', 'date'), F('category', 'Category', 'text', { list: 'newsCats' }), F('source', 'Issued by'), F('pinned', 'Pinned', 'checkbox'),
       F('summary', 'Summary', 'textarea', { full: 1 }), F('body', 'Body', 'markdown', { full: 1 }), F('image', 'Cover image', 'image', { full: 1, crop: { r: 16 / 9, w: 1600 } })],
@@ -138,6 +150,7 @@
     base = base || clone(content);
     if (!draft) { try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY)) || clone(content); } catch (e) { draft = clone(content); } }
     if (!draft.military && window.DEFAULTS) draft.military = clone(DEFAULTS.military);
+    if (draft.military && !Array.isArray(draft.military.units)) draft.military.units = [];
     document.title = 'Admin Console';
     if (!sess()) return loginScreen();
     editor();
