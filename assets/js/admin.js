@@ -58,14 +58,14 @@
     { id: 'stats', label: 'Homepage Stats', path: 'stats', kind: 'list', title: (i) => i.label, fields: [F('label', 'Label'), F('value', 'Value', 'text', { ph: 'auto' })], blank: { label: '', value: '' } },
     { id: 'portals', label: 'Quick Links', path: 'portals', kind: 'list', title: (i) => i.name, fields: [F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('link', 'Link', 'text', { full: 1, ph: '#/mofa or https://…' })], blank: { name: '', nameZh: '', link: '' } },
     { id: 'leadership', grp: 'Government', label: 'Leadership', path: 'leadership', kind: 'list', title: (i) => i.title, sub: (i) => i.name, fields: [
-      F('title', 'Title'), F('titleZh', 'Title (Chinese)'), F('name', 'Name'), F('roblox', 'Roblox username'), F('image', 'Portrait', 'image', { full: 1 })], blank: { title: '', titleZh: '', name: 'Vacant', roblox: '', image: '' } },
+      F('title', 'Title'), F('titleZh', 'Title (Chinese)'), F('name', 'Name', 'text', { full: 1 }), F('roblox', 'Roblox username'), F('discord', 'Discord username'), F('image', 'Portrait', 'image', { full: 1 })], blank: { title: '', titleZh: '', name: 'Vacant', roblox: '', discord: '', image: '' } },
     { id: 'institutions', label: 'State Organs', path: 'institutions', kind: 'list', title: (i) => i.name, sub: (i) => i.nameZh, fields: [
-      F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('abbr', 'Abbreviation'), F('head', 'Head'), F('role', 'Role', 'textarea', { full: 1 }), F('link', 'Link', 'text', { full: 1 })], blank: { name: '', nameZh: '', abbr: '', role: '', head: '', link: '' } },
+      F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('abbr', 'Abbreviation'), F('head', 'Head'), F('headRoblox', 'Head Roblox username'), F('headDiscord', 'Head Discord username'), F('role', 'Role', 'textarea', { full: 1 }), F('link', 'Link', 'text', { full: 1 })], blank: { name: '', nameZh: '', abbr: '', role: '', head: '', headRoblox: '', headDiscord: '', link: '' } },
     { id: 'departments', label: 'Departments', path: 'departments', kind: 'list', title: (i) => i.name, sub: (i) => i.group, fields: [
       F('group', 'Category', 'select', { o: ['Constituent Department', 'Directly Under the State Council', 'National Administration', 'Other'] }), F('abbr', 'Abbreviation'),
-      F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('headTitle', 'Head title'), F('head', 'Head'),
-      F('summary', 'Summary', 'textarea', { full: 1 }), F('body', 'Page content', 'markdown', { full: 1 }), F('discord', 'Discord', 'url'), F('link', 'Link')],
-      blank: { group: 'Constituent Department', name: '', nameZh: '', abbr: '', head: '', headTitle: 'Minister', summary: '', body: '', discord: '', link: '' } },
+      F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('headTitle', 'Head title'), F('head', 'Head'), F('headRoblox', 'Head Roblox username'), F('headDiscord', 'Head Discord username'),
+      F('summary', 'Summary', 'textarea', { full: 1 }), F('body', 'Page content', 'markdown', { full: 1 }), F('discord', 'Discord server', 'url'), F('link', 'Link')],
+      blank: { group: 'Constituent Department', name: '', nameZh: '', abbr: '', head: '', headTitle: 'Minister', headRoblox: '', headDiscord: '', summary: '', body: '', discord: '', link: '' } },
     { id: 'news', grp: 'Publications', label: 'Press Releases', path: 'news', kind: 'list', title: (i) => i.title, sub: (i) => i.date, fields: [
       F('title', 'Title', 'text', { full: 1 }), F('date', 'Date', 'date'), F('category', 'Category', 'text', { list: 'newsCats' }), F('source', 'Issued by'), F('pinned', 'Pinned', 'checkbox'),
       F('summary', 'Summary', 'textarea', { full: 1 }), F('body', 'Body', 'markdown', { full: 1 }), F('image', 'Cover image', 'image', { full: 1 })],
@@ -75,13 +75,16 @@
       F('date', 'Date', 'date'), F('status', 'Status', 'select', { o: ['In Force', 'Amended', 'Repealed', 'Draft'] }), F('body', 'Text', 'markdown', { full: 1 }), F('link', 'External link', 'url', { full: 1 })],
       blank: () => ({ title: 'New document', code: '', type: 'Law', date: today(), status: 'In Force', body: '', link: '' }), prepend: true },
     { id: 'mofa', grp: 'Foreign Affairs', label: 'MOFA Settings', path: 'mofa', kind: 'object', fields: [
-      F('minister', 'Minister of Foreign Affairs'), F('spokesperson', 'Spokesperson'), F('homeCountries', 'Home territory on map', 'csv', { full: 1, list: 'countryList' })] },
+      F('minister', 'Minister of Foreign Affairs', 'text', { full: 1 }), F('ministerRoblox', 'Minister Roblox username'), F('ministerDiscord', 'Minister Discord username'),
+      F('spokesperson', 'Spokesperson', 'text', { full: 1 }), F('spokespersonRoblox', 'Spokesperson Roblox username'), F('spokespersonDiscord', 'Spokesperson Discord username'),
+      F('homeCountries', 'Home territory on map', 'countries', { full: 1 })] },
     { id: 'relations', label: 'Diplomatic Relations', path: 'mofa.relations', kind: 'list', title: (i) => i.nation, sub: (i) => i.status, fields: [
-      F('nation', 'Nation (Roblox)'), F('country', 'Map country', 'text', { list: 'countryList' }), F('status', 'Status', 'select', { o: STAT }), F('since', 'Established', 'date'),
+      F('nation', 'Nation (Roblox)'), F('country', 'Map country', 'country'), F('status', 'Status', 'select', { o: STAT }), F('since', 'Established', 'date'),
       F('ourEmbassy', 'Our embassy in their nation', 'checkbox'), F('theirEmbassy', 'Their embassy in our nation', 'checkbox'), F('consulate', 'Consulate', 'checkbox'), F('ambassador', 'Our ambassador'),
+      F('ambassadorRoblox', 'Ambassador Roblox username'), F('ambassadorDiscord', 'Ambassador Discord username'),
       F('entryRule', 'Entry rule for their citizens', 'select', { o: ['Visa-free', 'Visa on arrival', 'Visa required', 'Entry banned'] }), F('entryDays', 'Visa-free days', 'number'),
       F('discord', 'Their Discord', 'url'), F('lat', 'Pin latitude'), F('lng', 'Pin longitude'), F('notes', 'Notes', 'textarea', { full: 1 })],
-      blank: () => ({ nation: 'New nation', country: '', status: 'Diplomatic Relations', since: today(), ourEmbassy: false, theirEmbassy: false, consulate: false, ambassador: '', discord: '', entryRule: 'Visa required', entryDays: '', lat: '', lng: '', notes: '' }) },
+      blank: () => ({ nation: 'New nation', country: '', status: 'Diplomatic Relations', since: today(), ourEmbassy: false, theirEmbassy: false, consulate: false, ambassador: '', ambassadorRoblox: '', ambassadorDiscord: '', discord: '', entryRule: 'Visa required', entryDays: '', lat: '', lng: '', notes: '' }) },
     { id: 'archive', label: 'Diplomatic Archive', path: 'mofa.archive', kind: 'list', title: (i) => i.title, sub: (i) => i.code, fields: [
       F('code', 'Code'), F('category', 'Type', 'select', { o: ['Joint Communiqué', 'Joint Statement', 'Treaty', 'Memorandum of Understanding', 'Diplomatic Note', 'Spokesperson’s Remarks', 'Gazette'] }),
       F('title', 'Title', 'text', { full: 1 }), F('target', 'Nation', 'text', { list: 'nationList' }), F('date', 'Date', 'date'), F('body', 'Text', 'markdown', { full: 1 }), F('link', 'External link', 'url', { full: 1 })],
@@ -149,7 +152,7 @@
 
   function guessRepo() {
     const h = location.hostname, seg = location.pathname.split('/').filter(Boolean)[0];
-    if (h.endsWith('.github.io')) { const owner = h.split('.')[0]; return { owner, repo: seg && !seg.includes('.') ? seg : `${owner}.github.io` }; }
+    if (h.endsWith('.github.io')) { const owner = h.split('.')[0]; return { owner, repo: seg && !/\.html?$/.test(seg) && !seg.startsWith('#') ? seg : `${owner}.github.io` }; }
     return { owner: '', repo: '' };
   }
 
@@ -172,7 +175,15 @@
       const v = (id) => document.getElementById(id).value.trim();
       if (v('sp') !== v('sp2')) return U.toast('Passwords do not match.', 'err');
       if (v('sp').length < 10) return U.toast('Use at least 10 characters.', 'err');
-      const s = { owner: v('so'), repo: v('sr'), branch: v('sb') || 'main', token: v('st') };
+      // Accept pasted URLs like github.com/owner/repo or owner.github.io/repo
+      let owner = v('so').replace(/^https?:\/\//, '').replace(/^github\.com\//, '').split('/')[0];
+      let repo = v('sr').replace(/^https?:\/\//, '').replace(/\/+$/, '');
+      let m;
+      if ((m = repo.match(/^github\.com\/([^/]+)\/([^/]+)/))) { owner = owner || m[1]; repo = m[2]; }
+      else if ((m = repo.match(/^([^/.]+)\.github\.io\/([^/]+)/))) { owner = owner || m[1]; repo = m[2]; }
+      else if (repo.includes('/')) repo = repo.split('/').pop();
+      repo = repo.replace(/\.git$/, '');
+      const s = { owner, repo, branch: v('sb') || 'main', token: v('st') };
       const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Connecting…';
       try {
         const repo = await gh(s, 'GET', '');
@@ -222,11 +233,11 @@
         ${s.offline ? '<div class="alert info" style="margin-bottom:20px">Offline mode — download the JSON and replace data/content.json in your repository to publish.</div>' : ''}
         <div id="ed"></div>
       </main></div>
-      <datalist id="countryList"></datalist><datalist id="nationList">${(draft.mofa?.relations || []).map((r) => `<option value="${esc(r.nation)}">`).join('')}</datalist>
+      <datalist id="nationList">${(draft.mofa?.relations || []).map((r) => `<option value="${esc(r.nation)}" data-flag="${esc(Countries.resolve(r.country))}">`).join('')}</datalist>
       <datalist id="newsCats">${['Announcement', 'Press Release', 'Decree', 'Statement', 'Spokesperson', 'Event'].map((c) => `<option value="${c}">`).join('')}</datalist>`;
-    WorldMap.countryNames().then((ns) => { const dl = document.getElementById('countryList'); if (dl) dl.innerHTML = ns.map((n) => `<option value="${esc(n)}">`).join(''); }).catch(() => { });
     markDirty();
     renderSection(sec);
+    UI.slide(root.querySelector('.admin-side nav'), 'admin-nav', { vertical: true });
 
     document.getElementById('aOut').onclick = () => { sessionStorage.removeItem(SESSION_KEY); location.hash = '#/'; };
     document.getElementById('aDisc').onclick = () => { if (!isDirty() || confirm('Discard all unpublished changes?')) { draft = clone(base); localStorage.removeItem(DRAFT_KEY); editor(); } };
@@ -266,6 +277,8 @@
         const opts = typeof f.o === 'function' ? f.o() : f.o;
         input = `<select ${attrs}>${opts.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${String(val) === String(v) ? 'selected' : ''}>${esc(l)}</option>`; }).join('')}</select>`; break;
       }
+      case 'country': input = `<select ${attrs} data-search>${UI.countryOptions(val)}</select>`; break;
+      case 'countries': input = `<select multiple ${attrs} data-search>${UI.countryOptions(val || [], { empty: false })}</select>`; break;
       case 'csv': input = `<input type="text" ${attrs} value="${esc((val || []).join(', '))}">`; break;
       case 'lines': input = `<textarea ${attrs} style="min-height:110px">${esc((val || []).join('\n'))}</textarea>`; break;
       case 'answer': input = `<input type="number" min="1" ${attrs} value="${(+val || 0) + 1}">`; break;
@@ -287,16 +300,17 @@
       ed.innerHTML = `${sec.fixed ? '' : `<div class="toolbar"><button class="btn btn-red btn-sm" id="addItem">${icon('plus')} Add</button>
           <div class="search">${icon('search')}<input type="text" id="edq" placeholder="Filter"></div></div>`}
         <div id="items">${list.map((it, i) => `<details class="ed-item" data-i="${i}" data-s="${esc(JSON.stringify(it).toLowerCase())}">
-          <summary><span class="lbl">${esc(sec.title(it) || 'Untitled')} ${sec.sub ? `<span class="sub">· ${esc(sec.sub(it) || '')}</span>` : ''}</span>
+          <summary>${sec.id === 'relations' ? UI.flag(it.country) : ''}<span class="lbl">${esc(sec.title(it) || 'Untitled')} ${sec.sub ? `<span class="sub">· ${esc(sec.sub(it) || '')}</span>` : ''}</span>
             <span class="tools">${i > 0 ? `<button type="button" data-mv="-1" title="Move up">${icon('up')}</button>` : ''}${i < list.length - 1 ? `<button type="button" data-mv="1" title="Move down">${icon('down')}</button>` : ''}
             ${sec.fixed ? '' : `<button type="button" data-del title="Delete">${icon('trash')}</button>`}</span></summary>
           <div class="ed-body"><div class="fields">${sec.fields.map((f) => fieldHtml(f, `${sec.path}.${i}.${f.k}`, it[f.k])).join('')}</div></div>
         </details>`).join('') || '<div class="empty">Nothing here yet.</div>'}</div>`;
+      const count = () => { const c = document.querySelector(`.admin-side a[href="#/admin/${sec.id}"] span`); if (c) c.textContent = list.length; };
       const add = document.getElementById('addItem');
       if (add) add.onclick = () => {
         const item = { id: U.uid(sec.id.slice(0, 2)), ...clone(typeof sec.blank === 'function' ? sec.blank() : sec.blank || {}) };
         if (sec.prepend) list.unshift(item); else list.push(item);
-        saveDraft(); renderSection(sec);
+        saveDraft(); renderSection(sec); count();
         const el = document.querySelector(`.ed-item[data-i="${sec.prepend ? 0 : list.length - 1}"]`);
         if (el) { el.open = true; el.scrollIntoView({ block: 'center' }); }
       };
@@ -309,7 +323,7 @@
           const el = document.querySelector(`.ed-item[data-i="${j}"]`); if (el) el.open = true;
         }));
         const del = d.querySelector('[data-del]');
-        if (del) del.onclick = (e) => { e.preventDefault(); if (confirm(`Delete "${sec.title(list[i]) || 'this item'}"?`)) { list.splice(i, 1); saveDraft(); renderSection(sec); } };
+        if (del) del.onclick = (e) => { e.preventDefault(); if (confirm(`Delete "${sec.title(list[i]) || 'this item'}"?`)) { list.splice(i, 1); saveDraft(); renderSection(sec); count(); } };
       });
     } else if (sec.kind === 'raw') {
       ed.innerHTML = `<div class="ed-obj"><textarea id="raw" style="min-height:60vh;font-family:ui-monospace,Menlo,monospace;font-size:12.5px">${esc(JSON.stringify(draft, null, 2))}</textarea>
@@ -350,12 +364,16 @@
       };
     }
 
+    UI.enhance(ed);
+    UI.reveal(ed);
+
     // Bind inputs
     ed.oninput = ed.onchange = (e) => {
       const el = e.target; if (!el.dataset || !el.dataset.p) return;
       const t = el.dataset.t;
       let v = el.value;
       if (t === 'checkbox') v = el.checked;
+      else if (t === 'countries') v = [...el.selectedOptions].map((o) => o.value);
       else if (t === 'csv') v = el.value.split(',').map((x) => x.trim()).filter(Boolean);
       else if (t === 'lines') v = el.value.split('\n').map((x) => x.trim()).filter(Boolean);
       else if (t === 'answer') v = Math.max(0, (parseInt(el.value, 10) || 1) - 1);

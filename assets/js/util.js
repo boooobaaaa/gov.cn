@@ -97,9 +97,16 @@
       up: '<path d="m6 15 6-6 6 6"/>',
       down: '<path d="m6 9 6 6 6-6"/>',
       trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
-      upload: '<path d="M12 16V4M6 10l6-6 6 6M4 20h16"/>'
+      upload: '<path d="M12 16V4M6 10l6-6 6 6M4 20h16"/>',
+      roblox: '<path d="M6.6 2.8 21.2 6.6 17.4 21.2 2.8 17.4z"/><path d="m10.6 9.4 4 1-1 4-4-1z"/>'
     }[name] || '';
     return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  };
+
+  // Roblox + Discord handles for a person
+  U.handles = (roblox, discord) => {
+    if (!roblox && !discord) return '';
+    return `<div class="handles">${roblox ? `<a href="https://www.roblox.com/search/users?keyword=${encodeURIComponent(roblox)}" target="_blank" rel="noopener" title="Roblox">${U.icon('roblox')}${U.esc(roblox)}</a>` : ''}${discord ? `<span title="Discord">${U.icon('discord')}${U.esc(discord)}</span>` : ''}</div>`;
   };
 
   U.get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);

@@ -38,10 +38,12 @@
     let features;
     try { features = await loadAtlas(); } catch (e) { el.innerHTML = '<div class="empty">The map could not be loaded.</div>'; return; }
 
-    const homeSet = new Set((o.home || []).map((s) => s.toLowerCase()));
+    const homeSet = new Set((o.home || []).map((s) => Countries.resolve(s)).filter(Boolean));
     const rels = (o.relations || []).filter((r) => !o.filter || o.filter(r));
     const byCountry = new Map();
-    rels.forEach((r) => { if (r.country) byCountry.set(r.country.toLowerCase(), r); });
+    rels.forEach((r) => { const c = Countries.resolve(r.country); if (c) byCountry.set(c, r); });
+    const codeOf = (f) => { const c = Countries.byNum(f.id); return c ? c.c : ''; };
+    features.forEach((f) => (f.code = codeOf(f)));
 
     const W = el.clientWidth || 900;
     const H = o.height || el.clientHeight || 560;
@@ -60,40 +62,43 @@
     tip.className = 'map-tip';
     el.appendChild(tip);
 
-    const featByName = new Map(features.map((f) => [f.properties.name.toLowerCase(), f]));
-    const homeFeats = features.filter((f) => homeSet.has(f.properties.name.toLowerCase()));
+    const featByCode = new Map();
+    features.forEach((f) => { if (f.code && !featByCode.has(f.code)) featByCode.set(f.code, f); });
+    // Prefer the mainland feature for countries split into several features
+    ['dk', 'fr', 'us'].forEach((c) => { const f = features.find((x) => x.code === c && Countries.get(c).n === x.id); if (f) featByCode.set(c, f); });
+    const homeFeats = [...homeSet].map((c) => featByCode.get(c)).filter(Boolean);
     const homePt = homeFeats.length ? d3.geoCentroid(homeFeats[0]) : [104, 35];
 
     const relPoint = (r) => {
       if (r.lat !== '' && r.lng !== '' && r.lat != null && r.lng != null && !isNaN(+r.lat) && !isNaN(+r.lng)) return [+r.lng, +r.lat];
-      const f = featByName.get(String(r.country || '').toLowerCase());
+      const f = featByCode.get(Countries.resolve(r.country));
       return f ? d3.geoCentroid(f) : null;
     };
 
     let selected = null;
     const countries = g.append('g').selectAll('path').data(features).join('path')
       .attr('class', (f) => {
-        const n = f.properties.name.toLowerCase();
-        return 'country' + (byCountry.has(n) || homeSet.has(n) ? ' has' : '');
+        const n = f.code;
+        return 'country' + (n && (byCountry.has(n) || homeSet.has(n)) ? ' has' : '');
       })
       .attr('d', path)
       .attr('fill', (f) => {
-        const n = f.properties.name.toLowerCase();
+        const n = f.code;
         if (homeSet.has(n)) return HOME;
         const r = byCountry.get(n);
         return r ? colorOf(r.status) : baseFill;
       })
       .on('mousemove', function (ev, f) {
-        const n = f.properties.name.toLowerCase();
-        const r = byCountry.get(n);
+        const n = f.code;
+        const r = n && byCountry.get(n);
         if (!r && !homeSet.has(n)) { tip.style.opacity = 0; return; }
         const [x, y] = d3.pointer(ev, el);
-        tip.innerHTML = homeSet.has(n) ? `<b>${U.esc(window.APP_CONTENT?.site?.nationName || 'Home')}</b><span>Home</span>` : `<b>${U.esc(r.nation)}</b><span>${U.esc(r.status)}</span>`;
+        tip.innerHTML = homeSet.has(n) ? `<b>${UI.flag(n)} ${U.esc(window.APP_CONTENT?.site?.nationName || 'Home')}</b><span>Home</span>` : `<b>${UI.flag(r.country)} ${U.esc(r.nation)}</b><span>${U.esc(r.status)}</span>`;
         tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.opacity = 1;
       })
       .on('mouseleave', () => (tip.style.opacity = 0))
       .on('click', (ev, f) => {
-        const r = byCountry.get(f.properties.name.toLowerCase());
+        const r = f.code && byCountry.get(f.code);
         if (r) select(r);
       });
 
@@ -116,7 +121,7 @@
       if (!p) return;
       const xy = proj(p);
       if (!xy) return;
-      const onMap = featByName.has(String(r.country || '').toLowerCase());
+      const onMap = featByCode.has(Countries.resolve(r.country));
       const emb = r.ourEmbassy || r.theirEmbassy;
       if (!emb && onMap && (r.lat === '' || r.lat == null)) return;
       const grp = pinG.append('g').attr('class', 'pin').attr('transform', `translate(${xy[0]},${xy[1]})`);
@@ -125,7 +130,7 @@
       grp.on('click', (ev) => { ev.stopPropagation(); select(r); })
         .on('mousemove', (ev) => {
           const [x, y] = d3.pointer(ev, el);
-          tip.innerHTML = `<b>${U.esc(r.nation)}</b><span>${emb ? 'Embassy' : U.esc(r.status)}</span>`;
+          tip.innerHTML = `<b>${UI.flag(r.country)} ${U.esc(r.nation)}</b><span>${emb ? 'Embassy' : U.esc(r.status)}</span>`;
           tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.opacity = 1;
         })
         .on('mouseleave', () => (tip.style.opacity = 0));
@@ -177,7 +182,8 @@
     }
     function select(r) {
       selected = r;
-      countries.classed('sel', (f) => f.properties.name.toLowerCase() === String(r.country || '').toLowerCase());
+      const rc = Countries.resolve(r.country);
+      countries.classed('sel', (f) => !!rc && f.code === rc);
       if (o.onSelect) o.onSelect(r);
       if (!panel) return;
       panel.innerHTML = `<button class="x" aria-label="Close">${U.icon('close')}</button>` + (o.renderPanel ? o.renderPanel(r) : `<h3>${U.esc(r.nation)}</h3>`);

@@ -16,6 +16,7 @@
 
   const S = () => C.site || {};
   const rels = () => (C.mofa && C.mofa.relations) || [];
+  const flagOfNation = (n) => { const r = rels().find((x) => x.nation === n); return r ? Countries.resolve(r.country) : ''; };
   const activeRels = () => rels().filter((r) => r.status !== 'Relations Suspended');
   const statVal = (s) => {
     if (String(s.value).trim().toLowerCase() !== 'auto') return s.value;
@@ -114,7 +115,7 @@
             <a class="btn btn-red" href="#/immigration">${icon('passport')} Immigration Services</a>
             <a class="btn btn-ghost" href="#/mofa">${icon('globe')} Foreign Affairs</a>
           </div>
-          <div class="stats">${(C.stats || []).map((x) => `<div><b>${esc(statVal(x))}</b><span>${esc(x.label)}</span></div>`).join('')}</div>
+          <div class="stats">${(C.stats || []).map((x) => { const v = statVal(x); return `<div><b${/^\d+$/.test(String(v)) ? ` data-count="${v}"` : ''}>${esc(v)}</b><span>${esc(x.label)}</span></div>`; }).join('')}</div>
         </div>
         <div class="hero-art">
           <svg viewBox="-10 -10 120 120">
@@ -183,7 +184,7 @@
   const svc = (href, ic, t, d) => `<a class="card" href="${href}"><div class="ico">${icon(ic)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></a>`;
   const leaderCard = (l) => `<div class="leader"><div class="ph">${avatar(l.image)}</div><div class="bd">
       <div class="t">${esc(l.title)}</div>${l.titleZh ? `<div class="tz">${esc(l.titleZh)}</div>` : ''}
-      <div class="n">${esc(l.name || 'Vacant')}</div>${l.roblox ? `<div class="r">@${esc(l.roblox)}</div>` : ''}</div></div>`;
+      <div class="n">${esc(l.name || 'Vacant')}</div>${U.handles(l.roblox, l.discord)}</div></div>`;
 
   const sortedNews = () => [...(C.news || [])].sort((a, b) => (b.pinned - a.pinned) || String(b.date).localeCompare(String(a.date)));
   const newsFeature = (n) => `<a class="news-feature" href="#/news/${esc(n.id)}">
@@ -204,7 +205,7 @@
         ${secHead('Constitutional Structure', '国家机构', 'Central state organs')}
         <div class="grid-3">${(C.institutions || []).map((i) => {
         const inner = `<div class="meta" style="margin-bottom:10px">${i.abbr ? `<span class="tag">${esc(i.abbr)}</span>` : ''}<span class="zh">${esc(i.nameZh)}</span></div>
-            <h3>${esc(i.name)}</h3><p>${esc(i.role)}</p>${i.head ? `<p style="margin-top:12px;color:var(--ink)"><b>${esc(i.head)}</b></p>` : ''}`;
+            <h3>${esc(i.name)}</h3><p>${esc(i.role)}</p>${i.head ? `<p style="margin-top:12px;color:var(--ink)"><b>${esc(i.head)}</b></p>` : ''}${U.handles(i.headRoblox, i.headDiscord)}`;
         return i.link ? `<a class="card" href="${esc(U.safeUrl(i.link))}">${inner}</a>` : `<div class="card">${inner}</div>`;
       }).join('')}</div>
       </div></section>`
@@ -248,8 +249,8 @@
           <div><dt>Chinese name</dt><dd class="zh">${esc(d.nameZh)}</dd></div>
           ${d.abbr ? `<div><dt>Abbreviation</dt><dd>${esc(d.abbr)}</dd></div>` : ''}
           <div><dt>Category</dt><dd>${esc(d.group)}</dd></div>
-          <div><dt>${esc(d.headTitle || 'Head')}</dt><dd>${esc(d.head || 'Vacant')}</dd></div>
-          ${d.discord ? `<div><dt>Discord</dt><dd><a class="link" href="${esc(U.safeUrl(d.discord))}" target="_blank" rel="noopener">Open ${icon('external')}</a></dd></div>` : ''}
+          <div><dt>${esc(d.headTitle || 'Head')}</dt><dd>${esc(d.head || 'Vacant')}${U.handles(d.headRoblox, d.headDiscord)}</dd></div>
+          ${d.discord ? `<div><dt>Discord server</dt><dd><a class="link" href="${esc(U.safeUrl(d.discord))}" target="_blank" rel="noopener">Open ${icon('external')}</a></dd></div>` : ''}
         </dl></div></aside>
       </div></div>`
     };
@@ -339,13 +340,13 @@
   function relPanel(r) {
     const yn = (b) => (b ? '<span class="yes">Yes</span>' : '<span class="no">No</span>');
     return `<span class="tag" style="background:${WorldMap.colorOf(r.status)}22;color:${WorldMap.colorOf(r.status)}">${esc(r.status)}</span>
-      <h3>${esc(r.nation)}</h3><div class="muted" style="font-size:13px">${esc(r.country)}</div>
+      <h3>${esc(r.nation)}</h3><div class="muted nation" style="font-size:13px;gap:8px">${UI.flag(r.country)}${esc(Countries.name(Countries.resolve(r.country)) || r.country)}</div>
       <div class="facts">
         ${r.since ? `<div><span>Established</span><b>${fmtDate(r.since)}</b></div>` : ''}
         <div><span>Our embassy there</span>${yn(r.ourEmbassy)}</div>
         <div><span>Their embassy here</span>${yn(r.theirEmbassy)}</div>
         <div><span>Consulate</span>${yn(r.consulate)}</div>
-        ${r.ambassador ? `<div><span>Ambassador</span><b>${esc(r.ambassador)}</b></div>` : ''}
+        ${r.ambassador ? `<div><span>Ambassador</span><b style="text-align:right">${esc(r.ambassador)}${U.handles(r.ambassadorRoblox, r.ambassadorDiscord)}</b></div>` : ''}
         <div><span>Entry</span><b>${esc(entryText(r))}</b></div>
       </div>
       ${r.notes ? `<p style="font-size:14px;color:var(--ink-2)">${esc(r.notes)}</p>` : ''}
@@ -371,7 +372,7 @@
           <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="rq" placeholder="Search nations"></div></div>
           ${R.length ? `<table class="table"><thead><tr><th>Nation</th><th>Status</th><th class="hide-sm">Since</th><th class="hide-sm">Embassy</th><th class="hide-sm">Entry</th></tr></thead>
           <tbody id="rl">${R.map((r) => `<tr class="clickable" data-id="${esc(r.id)}" data-s="${esc((r.nation + ' ' + r.country).toLowerCase())}" data-c="${esc(r.status)}">
-            <td><b>${esc(r.nation)}</b><div class="muted" style="font-size:12.5px">${esc(r.country)}</div></td>
+            <td><div class="nation">${UI.flag(r.country, 'lg')}<div><b>${esc(r.nation)}</b><div class="muted" style="font-size:12.5px">${esc(Countries.name(Countries.resolve(r.country)) || r.country)}</div></div></div></td>
             <td><span class="chip" style="pointer-events:none;padding:3px 10px"><i class="sw" style="background:${WorldMap.colorOf(r.status)}"></i>${esc(r.status)}</span></td>
             <td class="hide-sm">${fmtDate(r.since)}</td><td class="hide-sm">${r.ourEmbassy ? '<span class="yes">Yes</span>' : '<span class="no">—</span>'}</td>
             <td class="hide-sm">${esc(entryText(r))}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">No diplomatic relations recorded yet.</div>'}
@@ -401,8 +402,8 @@
     } else if (tab === 'embassies') {
       const ours = R.filter((r) => r.ourEmbassy || r.consulate), theirs = R.filter((r) => r.theirEmbassy);
       const tbl = (list, ourSide) => list.length ? `<table class="table"><thead><tr><th>${ourSide ? 'Host nation' : 'Sending nation'}</th><th>Mission</th><th class="hide-sm">Head of mission</th><th></th></tr></thead><tbody>
-        ${list.map((r) => `<tr><td><b>${esc(r.nation)}</b></td><td>${ourSide ? (r.ourEmbassy ? `Embassy of the ${esc(S().nationName)} in ${esc(r.nation)}` : `Consulate in ${esc(r.nation)}`) : `Embassy of ${esc(r.nation)}`}</td>
-          <td class="hide-sm">${esc(ourSide ? r.ambassador || '—' : '—')}</td><td style="text-align:right">${r.discord ? `<a class="link" href="${esc(U.safeUrl(r.discord))}" target="_blank" rel="noopener">Discord ${icon('external')}</a>` : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">None recorded.</div>';
+        ${list.map((r) => `<tr><td><span class="nation">${UI.flag(r.country)}<b>${esc(r.nation)}</b></span></td><td>${ourSide ? (r.ourEmbassy ? `Embassy of the ${esc(S().nationName)} in ${esc(r.nation)}` : `Consulate in ${esc(r.nation)}`) : `Embassy of ${esc(r.nation)}`}</td>
+          <td class="hide-sm">${ourSide ? `${esc(r.ambassador || '—')}${U.handles(r.ambassadorRoblox, r.ambassadorDiscord)}` : '—'}</td><td style="text-align:right">${r.discord ? `<a class="link" href="${esc(U.safeUrl(r.discord))}" target="_blank" rel="noopener">Discord ${icon('external')}</a>` : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">None recorded.</div>';
       body = `${secHead('Missions Abroad', '驻外使领馆', 'Our embassies & consulates')}${tbl(ours, true)}
         <div style="height:48px"></div>${secHead('Diplomatic Corps', '外国驻华使馆', 'Foreign embassies in the Republic')}${tbl(theirs, false)}`;
     } else if (tab === 'archive') {
@@ -413,7 +414,7 @@
       const targets = [...new Set(A.map((a) => a.target).filter(Boolean))].sort();
       body = `
         <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="aq" placeholder="Search documents"></div>
-          <select id="at"><option value="">All nations</option>${targets.map((t) => `<option>${esc(t)}</option>`).join('')}</select>
+          <select id="at"><option value="">All nations</option>${targets.map((t) => `<option data-flag="${esc(flagOfNation(t))}">${esc(t)}</option>`).join('')}</select>
           <select id="as"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="code">Code (A–Z)</option></select></div>
         <div class="chips" id="ac" style="margin-bottom:22px"><button class="chip on" data-c="">All <span class="n">${A.length}</span></button>
           ${allCats.map((c) => `<button class="chip" data-c="${esc(c)}">${esc(c)} <span class="n">${cnt(c)}</span></button>`).join('')}</div>
@@ -427,8 +428,9 @@
           let list = A.filter((a) => (!cat || a.category === cat) && (!t || a.target === t) && (!v || (a.title + ' ' + a.code + ' ' + a.target).toLowerCase().includes(v)));
           list.sort((a, b) => s === 'code' ? String(a.code).localeCompare(String(b.code)) : s === 'old' ? String(a.date).localeCompare(String(b.date)) : String(b.date).localeCompare(String(a.date)));
           document.getElementById('acount').textContent = `Showing ${list.length} of ${A.length} documents`;
+          document.getElementById('al').className = ''; void document.getElementById('al').offsetWidth; document.getElementById('al').className = 'filter-fade';
           document.getElementById('al').innerHTML = list.length ? `<table class="table"><thead><tr><th>Code</th><th>Title</th><th class="hide-sm">Nation</th><th class="hide-sm">Type</th><th>Date</th></tr></thead><tbody>
-            ${list.map((a) => `<tr class="clickable" data-href="#/mofa/archive/${esc(a.id)}"><td><span class="code">${esc(a.code)}</span></td><td><b>${esc(a.title)}</b></td><td class="hide-sm">${esc(a.target)}</td><td class="hide-sm">${esc(a.category)}</td><td style="white-space:nowrap">${fmtDate(a.date)}</td></tr>`).join('')}
+            ${list.map((a) => `<tr class="clickable" data-href="#/mofa/archive/${esc(a.id)}"><td><span class="code">${esc(a.code)}</span></td><td><b>${esc(a.title)}</b></td><td class="hide-sm"><span class="nation">${a.target ? UI.flag(flagOfNation(a.target)) : ''}${esc(a.target)}</span></td><td class="hide-sm">${esc(a.category)}</td><td style="white-space:nowrap">${fmtDate(a.date)}</td></tr>`).join('')}
             </tbody></table>` : '<div class="empty">No documents match.</div>';
           rowLinks();
         };
@@ -445,7 +447,7 @@
       html: pageHero('Ministry of Foreign Affairs', '中华人民共和国外交部', [['mofa', 'Foreign Affairs']]) + `
       <section class="sec" style="padding-top:40px"><div class="wrap">
         <div class="grid-4" style="margin-bottom:36px">
-          ${miniStat('Minister', m.minister || 'Vacant')}${miniStat('Spokesperson', m.spokesperson || 'Vacant')}
+          ${miniStat('Minister', m.minister || 'Vacant', U.handles(m.ministerRoblox, m.ministerDiscord))}${miniStat('Spokesperson', m.spokesperson || 'Vacant', U.handles(m.spokespersonRoblox, m.spokespersonDiscord))}
           ${miniStat('Diplomatic partners', activeRels().length)}${miniStat('Embassies abroad', R.filter((r) => r.ourEmbassy).length)}
         </div>
         <div class="tabs">${tabs.map(([k, l]) => `<a href="#/mofa${k ? '/' + k : ''}" class="${tab === k ? 'on' : ''}">${l}</a>`).join('')}</div>
@@ -454,7 +456,7 @@
       after
     };
   }
-  const miniStat = (l, v) => `<div class="card" style="padding:18px 20px"><div class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase">${esc(l)}</div><div style="font-family:var(--serif);font-size:22px;font-weight:700;margin-top:4px">${esc(v)}</div></div>`;
+  const miniStat = (l, v, extra = '') => `<div class="card" style="padding:18px 20px"><div class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase">${esc(l)}</div><div style="font-family:var(--serif);font-size:22px;font-weight:700;margin-top:4px">${esc(v)}</div>${extra}</div>`;
 
   function archiveDoc(id) {
     const a = (C.mofa?.archive || []).find((x) => x.id === id);
@@ -510,7 +512,7 @@
         <div class="grid-2" style="align-items:start">
           <div>${secHead('Entry Rules', '入境政策', 'Check entry requirements')}
             <div class="card"><div class="field"><label for="er">Nation of origin</label>
-              <select id="er"><option value="">Select…</option>${nations.map((n) => `<option>${esc(n)}</option>`).join('')}<option value="__other">Other</option></select></div>
+              <select id="er" data-search><option value="">Select…</option>${nations.map((n) => `<option data-flag="${esc(flagOfNation(n))}">${esc(n)}</option>`).join('')}<option value="__other">Other</option></select></div>
               <div id="erOut" style="margin-top:16px"></div></div></div>
           <div>${secHead('Before You Apply', '申请须知', 'Rules & guidance')}
             <div style="display:grid;gap:12px">${(im.rules || []).map((r) => `<div class="card" style="padding:20px"><h3 style="font-size:16px">${esc(r.title)}</h3><p style="margin-top:6px">${esc(r.body)}</p></div>`).join('')}</div></div>
@@ -530,7 +532,7 @@
           const r = rels().find((x) => x.nation === sel.value);
           const rule = r ? r.entryRule || 'Visa required' : 'Visa required';
           const cls = { 'Visa-free': 'ok', 'Visa on arrival': 'ok', 'Visa required': 'info', 'Entry banned': '' }[rule] ?? 'info';
-          out.innerHTML = `<div class="alert ${cls}"><b>${esc(rule)}${r && rule === 'Visa-free' && r.entryDays ? ` · up to ${esc(r.entryDays)} days` : ''}</b>
+          out.innerHTML = `<div class="alert ${cls} filter-fade"><b>${esc(rule)}${r && rule === 'Visa-free' && r.entryDays ? ` · up to ${esc(r.entryDays)} days` : ''}</b>
             ${rule === 'Entry banned' ? '' : rule === 'Visa required' ? `<div style="margin-top:6px"><a class="link" href="#/immigration/apply/visa">Apply for a visa ${icon('arrow')}</a></div>` : ''}</div>`;
         };
       }
@@ -606,7 +608,7 @@
       <div class="wrap"><div class="form-shell">
         <ol class="steps" id="steps">${steps.map((s, i) => `<li class="${i ? '' : 'on'}"><b>${i + 1}</b>${esc(s.n)}</li>`).join('')}</ol>
         <form class="form" id="appForm" novalidate>${steps.map(pane).join('')}</form>
-        <datalist id="natList">${nations.map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
+        <datalist id="natList">${nations.map((n) => `<option value="${esc(n)}" data-flag="${esc(flagOfNation(n))}">`).join('')}</datalist>
       </div></div>`,
       after() {
         const form = document.getElementById('appForm');
@@ -614,7 +616,8 @@
         const lis = [...document.querySelectorAll('#steps li')];
         let cur = 0;
         const show = (i) => {
-          panes.forEach((p, j) => p.classList.toggle('hidden', j !== i));
+          const dir = i >= cur ? 'fwd' : 'back';
+          panes.forEach((p, j) => { p.classList.toggle('hidden', j !== i); p.classList.remove('fwd', 'back'); if (j === i && i !== cur) { void p.offsetWidth; p.classList.add(dir); } });
           lis.forEach((l, j) => { l.classList.toggle('on', j === i); l.classList.toggle('done', j < i); });
           cur = i;
           const ft = form.querySelector('[name=fastTrack]');
@@ -822,7 +825,14 @@
     const ex = document.getElementById('exitPreview');
     if (ex) ex.onclick = () => { sessionStorage.removeItem('previewContent'); location.hash = '#/admin'; location.reload(); };
     window.scrollTo(0, 0);
+    const main = app.querySelector('main');
+    if (main) main.classList.add('enter');
+    UI.slide(document.getElementById('mainnav'), 'nav');
+    UI.slide(app.querySelector('.tabs'), 'tabs');
     if (r.after) r.after();
+    UI.enhance(app);
+    UI.reveal(app);
+    UI.countUp(app);
   }
 
   async function start() {
