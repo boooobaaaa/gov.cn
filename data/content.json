@@ -940,7 +940,34 @@
   "military": {
     "intro": "The People's Liberation Army is the armed force of the Republic, under the leadership and command of the Central Military Commission.",
     "enlistLink": "",
-    "units": [],
+    "units": [
+      {
+        "id": "unmid2r14",
+        "branch": "plaaf",
+        "parent": "",
+        "type": "Division",
+        "abbr": "",
+        "name": "People's Liberation Army Air Force Airborne Corps",
+        "nameZh": "中国人民解放军空降兵军",
+        "motto": "",
+        "founded": "",
+        "summary": "",
+        "body": "",
+        "banner": "",
+        "emblem": "assets/uploads/1797271718573-airborne.png",
+        "discord": "",
+        "robloxGroup": "",
+        "enlistLink": "",
+        "leaders": [],
+        "gallery": [],
+        "emblemSrc": "assets/uploads/1797271718573-airborne-original.png",
+        "emblemCrop": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      }
+    ],
     "command": [
       {
         "id": "c1",
