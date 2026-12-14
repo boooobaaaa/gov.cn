@@ -58,17 +58,35 @@
     { id: 'stats', label: 'Homepage Stats', path: 'stats', kind: 'list', title: (i) => i.label, fields: [F('label', 'Label'), F('value', 'Value', 'text', { ph: 'Auto' })], blank: { label: '', value: '' } },
     { id: 'portals', label: 'Quick Links', path: 'portals', kind: 'list', title: (i) => i.name, fields: [F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('link', 'Link', 'text', { full: 1, ph: '#/mofa or https://…' })], blank: { name: '', nameZh: '', link: '' } },
     { id: 'leadership', grp: 'Government', label: 'Leadership', path: 'leadership', kind: 'list', title: (i) => i.title, sub: (i) => i.name, fields: [
-      F('title', 'Title'), F('titleZh', 'Title (Chinese)'), F('name', 'Name', 'text', { full: 1 }), F('roblox', 'Roblox username'), F('discord', 'Discord username'), F('image', 'Portrait', 'image', { full: 1 })], blank: { title: '', titleZh: '', name: 'Vacant', roblox: '', discord: '', image: '' } },
+      F('title', 'Title'), F('titleZh', 'Title (Chinese)'), F('name', 'Name', 'text', { full: 1 }), F('roblox', 'Roblox username'), F('discord', 'Discord username'), F('image', 'Portrait', 'image', { full: 1, crop: { r: 4 / 3, w: 1000 } })], blank: { title: '', titleZh: '', name: 'Vacant', roblox: '', discord: '', image: '' } },
     { id: 'institutions', label: 'State Organs', path: 'institutions', kind: 'list', title: (i) => i.name, sub: (i) => i.nameZh, fields: [
       F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('abbr', 'Abbreviation'), F('head', 'Head'), F('headRoblox', 'Head Roblox username'), F('headDiscord', 'Head Discord username'), F('role', 'Role', 'textarea', { full: 1 }), F('link', 'Link', 'text', { full: 1 })], blank: { name: '', nameZh: '', abbr: '', role: '', head: '', headRoblox: '', headDiscord: '', link: '' } },
-    { id: 'departments', label: 'Departments', path: 'departments', kind: 'list', title: (i) => i.name, sub: (i) => i.group, fields: [
+    { id: 'departments', label: 'Ministries', path: 'departments', kind: 'list', title: (i) => i.name, sub: (i) => i.group, fields: [
       F('group', 'Category', 'select', { o: ['Constituent Department', 'Directly Under the State Council', 'National Administration', 'Other'] }), F('abbr', 'Abbreviation'),
       F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('headTitle', 'Head title'), F('head', 'Head'), F('headRoblox', 'Head Roblox username'), F('headDiscord', 'Head Discord username'),
+      F('banner', 'Banner', 'image', { full: 1, crop: { r: 3, w: 1800 } }), F('logo', 'Logo', 'image', { full: 1, crop: { r: 1, w: 400, png: 1 } }),
       F('summary', 'Summary', 'textarea', { full: 1 }), F('body', 'Page content', 'markdown', { full: 1 }), F('discord', 'Discord server', 'url'), F('link', 'Link')],
       blank: { group: 'Constituent Department', name: '', nameZh: '', abbr: '', head: '', headTitle: 'Minister', headRoblox: '', headDiscord: '', summary: '', body: '', discord: '', link: '' } },
+    { id: 'military', grp: 'Armed Forces', label: 'Armed Forces', path: 'military', kind: 'object', fields: [
+      F('intro', 'Introduction', 'textarea', { full: 1 }), F('enlistLink', 'Enlistment link', 'url', { full: 1 })] },
+    { id: 'command', label: 'Chain of Command', path: 'military.command', kind: 'list', title: (i) => i.title, sub: (i) => `Tier ${i.level || 1} · ${i.name || 'Vacant'}`, fields: [
+      F('level', 'Tier', 'select', { o: [['1', 'Tier 1'], ['2', 'Tier 2'], ['3', 'Tier 3'], ['4', 'Tier 4']] }), F('name', 'Name'),
+      F('title', 'Title'), F('titleZh', 'Title (Chinese)'), F('roblox', 'Roblox username'), F('discord', 'Discord username'),
+      F('image', 'Portrait', 'image', { full: 1, crop: { r: 1, w: 500 } })],
+      blank: { level: '3', title: '', titleZh: '', name: 'Vacant', roblox: '', discord: '', image: '' } },
+    { id: 'branches', label: 'Branches', path: 'military.branches', kind: 'list', title: (i) => i.name, sub: (i) => i.type, fields: [
+      F('type', 'Type', 'select', { o: [['Service', 'Service'], ['Arm', 'Arm'], ['Armed Police', 'Armed Police'], ['Other', 'Other']] }), F('abbr', 'Abbreviation'),
+      F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('motto', 'Motto'), F('founded', 'Founded', 'date'), F('color', 'Branch color', 'color'),
+      F('summary', 'Summary', 'textarea', { full: 1 }), F('body', 'Page content', 'markdown', { full: 1 }),
+      F('banner', 'Banner', 'image', { full: 1, crop: { r: 3, w: 1800 } }), F('emblem', 'Emblem', 'image', { full: 1, crop: { r: 1, w: 400, png: 1 } }),
+      F('discord', 'Discord server', 'url'), F('robloxGroup', 'Roblox group', 'url'), F('enlistLink', 'Enlistment link', 'url', { full: 1 }),
+      F('leaders', 'Leadership', 'sublist', { item: 'Leader', fields: [F('title', 'Title'), F('titleZh', 'Title (Chinese)'), F('name', 'Name', 'text', { full: 1 }), F('roblox', 'Roblox username'), F('discord', 'Discord username'), F('image', 'Portrait', 'image', { full: 1, crop: { r: 1, w: 500 } })],
+        blank: { title: '', titleZh: '', name: 'Vacant', roblox: '', discord: '', image: '' } }),
+      F('gallery', 'Gallery', 'sublist', { item: 'Photo', fields: [F('image', 'Photo', 'image', { full: 1, crop: { r: 16 / 9, w: 1600 } }), F('caption', 'Caption', 'text', { full: 1 })], blank: { image: '', caption: '' } })],
+      blank: () => ({ type: 'Service', name: 'New branch', nameZh: '', abbr: '', color: '#3B5B3F', motto: '', founded: '', summary: '', body: '', banner: '', emblem: '', discord: '', robloxGroup: '', enlistLink: '', leaders: [], gallery: [] }) },
     { id: 'news', grp: 'Publications', label: 'Press Releases', path: 'news', kind: 'list', title: (i) => i.title, sub: (i) => i.date, fields: [
       F('title', 'Title', 'text', { full: 1 }), F('date', 'Date', 'date'), F('category', 'Category', 'text', { list: 'newsCats' }), F('source', 'Issued by'), F('pinned', 'Pinned', 'checkbox'),
-      F('summary', 'Summary', 'textarea', { full: 1 }), F('body', 'Body', 'markdown', { full: 1 }), F('image', 'Cover image', 'image', { full: 1 })],
+      F('summary', 'Summary', 'textarea', { full: 1 }), F('body', 'Body', 'markdown', { full: 1 }), F('image', 'Cover image', 'image', { full: 1, crop: { r: 16 / 9, w: 1600 } })],
       blank: () => ({ title: 'New press release', date: today(), category: 'Announcement', source: '', summary: '', body: '', image: '', pinned: false }), prepend: true },
     { id: 'documents', label: 'Laws & Documents', path: 'documents', kind: 'list', title: (i) => i.title, sub: (i) => i.code, fields: [
       F('title', 'Title', 'text', { full: 1 }), F('code', 'Code'), F('type', 'Type', 'select', { o: ['Constitution', 'Law', 'Administrative Regulation', 'Decision', 'Order', 'Judicial Interpretation', 'Judgment', 'Notice', 'Other'] }),
@@ -119,6 +137,7 @@
     root = app;
     base = base || clone(content);
     if (!draft) { try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY)) || clone(content); } catch (e) { draft = clone(content); } }
+    if (!draft.military && window.DEFAULTS) draft.military = clone(DEFAULTS.military);
     document.title = 'Admin Console';
     if (!sess()) return loginScreen();
     editor();
@@ -199,6 +218,36 @@
     };
   }
 
+  /* ---------- images ---------- */
+  async function saveImage(path, res, file, fileUrl) {
+    const s = sess() || {};
+    const slug = (file ? file.name : (U.get(draft, path) || 'image').split('/').pop()).toLowerCase().replace(/\.[^.]+$/, '').replace(/-?original$/, '').replace(/^\d+-/, '').replace(/[^a-z0-9]+/g, '-').slice(0, 40) || 'image';
+    const stamp = Date.now();
+    const ext = res.blob && res.blob.type === 'image/png' ? 'png' : 'jpg';
+    if (s.offline) {
+      U.set(draft, path, res.dataURL);
+      U.set(draft, path + 'Crop', res.crop);
+      saveDraft(); return;
+    }
+    try {
+      U.toast('Uploading image…');
+      if (file) {
+        const oext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+        const orig = `assets/uploads/${stamp}-${slug}-original.${oext}`;
+        await putFile(s, orig, b64(await file.arrayBuffer()), `Upload ${file.name}`);
+        window.__imgCache[orig] = fileUrl;
+        U.set(draft, path + 'Src', orig);
+      }
+      const out = `assets/uploads/${stamp}-${slug}.${ext}`;
+      await putFile(s, out, b64(await res.blob.arrayBuffer()), `Crop ${slug}`);
+      window.__imgCache[out] = res.dataURL;
+      U.set(draft, path, out);
+      U.set(draft, path + 'Crop', res.crop);
+      saveDraft();
+      U.toast('Image saved. Publish to show it on the site.', 'ok');
+    } catch (err) { U.toast(err.message, 'err'); }
+  }
+
   /* ---------- editor ---------- */
   function currentSection() {
     const id = location.hash.split('/')[2] || 'site';
@@ -265,7 +314,9 @@
     };
   }
 
+  const SUBS = {};
   function fieldHtml(f, path, val) {
+    if (f.t === 'sublist') SUBS[path.replace(/\.\d+\./g, '.#.')] = f;
     const id = 'e_' + path.replace(/\./g, '_');
     const attrs = `id="${id}" data-p="${esc(path)}" data-t="${f.t}"${f.list ? ` list="${f.list}"` : ''}${f.ph ? ` placeholder="${esc(f.ph)}"` : ''}`;
     let input;
@@ -283,8 +334,24 @@
       case 'csv': input = `<input type="text" ${attrs} value="${esc((val || []).join(', '))}">`; break;
       case 'lines': input = `<textarea ${attrs} style="min-height:110px">${esc((val || []).join('\n'))}</textarea>`; break;
       case 'answer': input = `<input type="number" min="1" ${attrs} value="${(+val || 0) + 1}">`; break;
-      case 'image': input = `<div class="img-field"><div class="img-prev" style="${val ? `background-image:url('${esc(U.safeUrl(val))}')` : ''}"></div><input type="text" ${attrs} value="${esc(val)}" placeholder="https://… or assets/uploads/…">
-          ${sess()?.offline ? '' : `<button type="button" class="btn btn-line btn-sm" data-upload="${esc(path)}">${icon('upload')} Upload</button>`}</div>`; break;
+      case 'image': {
+        const cfg = esc(JSON.stringify(f.crop || { r: 16 / 9, w: 1600 }));
+        const shown = val && /^data:/.test(val) ? '' : val;
+        input = `<div class="img-field"><div class="img-prev${(f.crop?.r || 1) > 1.6 ? ' wide' : ''}" style="${val ? `background-image:url('${esc(U.src(val))}')` : ''}"></div><input type="text" ${attrs} value="${esc(shown)}" placeholder="${val && !shown ? 'Uploaded Image' : 'https://… or assets/uploads/…'}">
+          <button type="button" class="btn btn-line btn-sm" data-img-up="${esc(path)}" data-cfg="${cfg}">${icon('upload')} Upload</button>
+          ${val ? `<button type="button" class="btn btn-line btn-sm" data-img-adj="${esc(path)}" data-cfg="${cfg}">Adjust</button><button type="button" class="btn btn-line btn-sm" data-img-clear="${esc(path)}" title="Remove">${icon('trash')}</button>` : ''}</div>`; break;
+      }
+      case 'color': input = `<input type="color" ${attrs} value="${esc(val || '#C8102E')}" style="height:43px;padding:4px 6px;cursor:pointer">`; break;
+      case 'sublist': {
+        const items = Array.isArray(val) ? val : [];
+        return `<div class="sub"><div class="sub-head"><b>${esc(f.l)}</b><button type="button" class="btn btn-line btn-sm" data-sub-add="${esc(path)}">${icon('plus')} Add ${esc(U.title(f.item || 'Item'))}</button></div>
+          ${items.map((it, j) => `<div class="sub-item"><div class="sub-tools"><span>${esc(U.title(f.item || 'Item'))} ${j + 1}</span><span class="t">
+            ${j > 0 ? `<button type="button" data-sub-mv="-1" data-sub-path="${esc(path)}" data-j="${j}" title="Move Up">${icon('up')}</button>` : ''}
+            ${j < items.length - 1 ? `<button type="button" data-sub-mv="1" data-sub-path="${esc(path)}" data-j="${j}" title="Move Down">${icon('down')}</button>` : ''}
+            <button type="button" data-sub-del data-sub-path="${esc(path)}" data-j="${j}" title="Delete">${icon('trash')}</button></span></div>
+            <div class="fields">${f.fields.map((sf) => fieldHtml(sf, `${path}.${j}.${sf.k}`, it[sf.k])).join('')}</div></div>`).join('') || ''}
+        </div>`;
+      }
       default: input = `<input type="${['url', 'date', 'number'].includes(f.t) ? f.t : 'text'}" ${attrs} value="${esc(val)}">`;
     }
     return `<div class="field${f.full ? ' full' : ''}"><label for="${id}">${esc(f.l)}</label>${input}</div>`;
@@ -300,7 +367,7 @@
       if (!Array.isArray(list)) { list = []; U.set(draft, sec.path, list); }
       ed.innerHTML = `${sec.fixed ? '' : `<div class="toolbar"><button class="btn btn-red btn-sm" id="addItem">${icon('plus')} Add New</button>
           <div class="search">${icon('search')}<input type="text" id="edq" placeholder="Filter"></div></div>`}
-        <div id="items">${list.map((it, i) => `<details class="ed-item" data-i="${i}" data-s="${esc(JSON.stringify(it).toLowerCase())}">
+        <div id="items">${list.map((it, i) => `<details class="ed-item" data-i="${i}" data-s="${esc(JSON.stringify(it).replace(/data:[^"]+/g, '').slice(0, 1500).toLowerCase())}">
           <summary>${sec.id === 'relations' ? UI.flag(it.country) : ''}<span class="lbl">${esc(sec.title(it) || 'Untitled')} ${sec.sub ? `<span class="sub">· ${esc(sec.sub(it) || '')}</span>` : ''}</span>
             <span class="tools">${i > 0 ? `<button type="button" data-mv="-1" title="Move up">${icon('up')}</button>` : ''}${i < list.length - 1 ? `<button type="button" data-mv="1" title="Move down">${icon('down')}</button>` : ''}
             ${sec.fixed ? '' : `<button type="button" data-del title="Delete">${icon('trash')}</button>`}</span></summary>
@@ -379,7 +446,7 @@
       else if (t === 'lines') v = el.value.split('\n').map((x) => x.trim()).filter(Boolean);
       else if (t === 'answer') v = Math.max(0, (parseInt(el.value, 10) || 1) - 1);
       U.set(draft, el.dataset.p, v);
-      if (t === 'image') { const p = el.parentElement.querySelector('.img-prev'); if (p) p.style.backgroundImage = v ? `url('${U.safeUrl(v)}')` : ''; }
+      if (t === 'image') { const p = el.parentElement.querySelector('.img-prev'); if (p) p.style.backgroundImage = v ? `url('${U.src(v)}')` : ''; }
       const item = el.closest('.ed-item');
       if (item && e.type === 'change') {
         const list = U.get(draft, sec.path), it = list[+item.dataset.i];
@@ -388,23 +455,55 @@
       saveDraft();
     };
     ed.onclick = async (e) => {
-      const b = e.target.closest('[data-upload]'); if (!b) return;
-      const fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*';
-      fi.onchange = async () => {
-        const file = fi.files[0]; if (!file) return;
-        if (file.size > 2.5e6) return U.toast('Images must be under 2.5 MB.', 'err');
-        b.disabled = true;
-        try {
-          const buf = await file.arrayBuffer();
-          const name = `assets/uploads/${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-')}`;
-          await putFile(sess(), name, b64(buf), `Upload ${file.name}`);
-          const input = b.parentElement.querySelector('input');
-          input.value = name; input.dispatchEvent(new Event('input', { bubbles: true }));
-          U.toast('Uploaded. The image appears on the live site after the next deploy.', 'ok');
-        } catch (err) { U.toast(err.message, 'err'); }
-        b.disabled = false;
+      const t = e.target;
+      const rerender = () => {
+        const open = [...ed.querySelectorAll('.ed-item[open]')].map((d) => d.dataset.i);
+        const y = window.scrollY;
+        renderSection(sec);
+        open.forEach((i) => { const d = ed.querySelector(`.ed-item[data-i="${i}"]`); if (d) d.open = true; });
+        window.scrollTo(0, y);
       };
-      fi.click();
+      let b;
+      if ((b = t.closest('[data-sub-add]'))) {
+        const path = b.dataset.subAdd;
+        const f = SUBS[path.replace(/\.\d+\./g, '.#.')];
+        let list = U.get(draft, path); if (!Array.isArray(list)) { list = []; U.set(draft, path, list); }
+        list.push(clone(f.blank || {})); saveDraft(); rerender(); return;
+      }
+      if ((b = t.closest('[data-sub-mv]'))) {
+        const list = U.get(draft, b.dataset.subPath), j = +b.dataset.j, k = j + +b.dataset.subMv;
+        [list[j], list[k]] = [list[k], list[j]]; saveDraft(); rerender(); return;
+      }
+      if ((b = t.closest('[data-sub-del]'))) {
+        if (!confirm('Remove this entry?')) return;
+        U.get(draft, b.dataset.subPath).splice(+b.dataset.j, 1); saveDraft(); rerender(); return;
+      }
+      if ((b = t.closest('[data-img-clear]'))) {
+        const p = b.dataset.imgClear; U.set(draft, p, ''); U.set(draft, p + 'Src', ''); U.set(draft, p + 'Crop', null); saveDraft(); rerender(); return;
+      }
+      if ((b = t.closest('[data-img-up]'))) {
+        const path = b.dataset.imgUp, cfg = JSON.parse(b.dataset.cfg);
+        const fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*';
+        fi.onchange = async () => {
+          const file = fi.files[0]; if (!file) return;
+          if (file.size > 8e6) return U.toast('Images must be under 8 MB.', 'err');
+          const url = URL.createObjectURL(file);
+          const res = await UI.crop({ src: url, ratio: cfg.r, outW: cfg.w, type: cfg.png ? 'image/png' : 'image/jpeg', title: 'Crop Image' });
+          if (!res) return;
+          await saveImage(path, res, file, url);
+          rerender();
+        };
+        fi.click(); return;
+      }
+      if ((b = t.closest('[data-img-adj]'))) {
+        const path = b.dataset.imgAdj, cfg = JSON.parse(b.dataset.cfg);
+        const orig = U.get(draft, path + 'Src');
+        const src = U.src(orig || U.get(draft, path));
+        const res = await UI.crop({ src, ratio: cfg.r, outW: cfg.w, type: cfg.png ? 'image/png' : 'image/jpeg', init: orig ? U.get(draft, path + 'Crop') : null, title: 'Adjust Image' });
+        if (!res) return;
+        await saveImage(path, res, null, null);
+        rerender();
+      }
     };
   }
 

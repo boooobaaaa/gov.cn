@@ -17,6 +17,7 @@
   const S = () => C.site || {};
   const rels = () => (C.mofa && C.mofa.relations) || [];
   const flagOfNation = (n) => { const r = rels().find((x) => x.nation === n); return r ? Countries.resolve(r.country) : ''; };
+  const zhGlyph = (d) => (d.nameZh || d.name || '?').replace(/^(中华人民共和国|中国人民|中国|国家|国务院)/, '').replace(/^国(?=防)/, '').slice(0, 1);
   const activeRels = () => rels().filter((r) => r.status !== 'Relations Suspended');
   const statVal = (s) => {
     if (String(s.value).trim().toLowerCase() !== 'auto') return s.value;
@@ -31,7 +32,7 @@
 
   /* ---------- chrome ---------- */
   const NAV = [
-    ['', 'Home'], ['government', 'Government'], ['departments', 'Departments'], ['news', 'News'],
+    ['', 'Home'], ['government', 'Government'], ['ministries', 'Ministries'], ['military', 'Armed Forces'], ['news', 'News'],
     ['documents', 'Laws'], ['mofa', 'Foreign Affairs'], ['immigration', 'Immigration'], ['petitions', 'Letters & Visits']
   ];
 
@@ -70,7 +71,7 @@
           <p style="font-size:13.5px;max-width:320px;margin:0">${esc(s.disclaimer)}</p>
         </div>
         <div><h5>Government</h5><ul>
-          <li><a href="#/government">State Organs</a></li><li><a href="#/departments">State Council Departments</a></li>
+          <li><a href="#/government">State Organs</a></li><li><a href="#/ministries">Ministries</a></li><li><a href="#/military">Armed Forces</a></li>
           <li><a href="#/documents">Laws & Documents</a></li><li><a href="#/news">Press Releases</a></li></ul></div>
         <div><h5>Services</h5><ul>
           <li><a href="#/immigration">Immigration</a></li><li><a href="#/immigration/status">Application Status</a></li>
@@ -85,17 +86,18 @@
     </div></footer>`;
   }
 
-  function pageHero(title, zh, crumbs = []) {
+  function pageHero(title, zh, crumbs = [], o = {}) {
     const c = [['', 'Home'], ...crumbs].map(([h, l], i, a) => i < a.length - 1 || !crumbs.length ? `<a href="#/${h}">${esc(l)}</a>` : esc(l)).join(' &nbsp;/&nbsp; ');
-    return `<div class="page-hero"><svg class="stars-bg" viewBox="0 0 15 10">${U.stars('#FFDE00')}</svg><div class="wrap">
-      <div class="crumbs">${c}</div><h1>${esc(title)}</h1>${zh ? `<div class="zh-sub">${esc(zh)}</div>` : ''}</div></div><div class="fret thin"></div>`;
+    const bg = o.bg ? U.src(o.bg) : '';
+    return `<div class="page-hero${bg ? ' has-bg' : ''}" ${bg ? `style="background-image:url('${esc(bg)}')"` : o.color ? `style="background:linear-gradient(135deg, ${esc(o.color)}, #0d0f14)"` : ''}>${bg ? '' : `<svg class="stars-bg" viewBox="0 0 15 10">${U.stars('#FFDE00')}</svg>`}<div class="wrap">
+      <div class="crumbs">${c}</div>${o.logo ? `<img class="hero-logo" src="${esc(U.src(o.logo))}" alt="">` : ''}<h1>${esc(title)}</h1>${zh ? `<div class="zh-sub">${esc(zh)}</div>` : ''}${o.sub ? `<div style="margin-top:12px;color:rgba(255,255,255,.75);max-width:620px">${esc(o.sub)}</div>` : ''}</div></div><div class="fret thin"></div>`;
   }
 
   const secHead = (eyebrow, zh, title, link) => `<div class="sec-head"><div>
       <div class="eyebrow">${esc(eyebrow)}${zh ? `<span class="zh">${esc(zh)}</span>` : ''}</div><h2>${esc(U.title(title))}</h2></div>
       ${link ? `<a class="link" href="${link[0]}">${esc(U.title(link[1]))} ${icon('arrow')}</a>` : ''}</div>`;
 
-  const avatar = (img) => img ? `<img src="${esc(U.safeUrl(img))}" alt="" loading="lazy">` : `<svg viewBox="0 0 15 10">${U.stars('#9E0B22')}</svg>`;
+  const avatar = (img) => img ? `<img src="${esc(U.src(img))}" alt="" loading="lazy">` : `<svg viewBox="0 0 15 10">${U.stars('#9E0B22')}</svg>`;
 
   /* ---------- pages ---------- */
   function home() {
@@ -136,7 +138,7 @@
           ${svc('#/immigration', 'passport', 'Immigration & Visas', 'Visas, residence permits and naturalization.')}
           ${svc('#/mofa', 'globe', 'Foreign Affairs', 'Diplomatic relations, embassies and treaties.')}
           ${svc('#/documents', 'scale', 'Laws & Documents', 'The Constitution, laws and official decisions.')}
-          ${svc('#/departments', 'building', 'Departments', 'Ministries and commissions of the State Council.')}
+          ${svc('#/ministries', 'building', 'Ministries', 'Ministries and commissions of the State Council.')}
           ${svc('#/immigration/status', 'clock', 'Application Status', 'Track an immigration application.')}
           ${svc('#/petitions', 'mail', 'Letters & Visits', 'Complaints, proposals and requests.')}
         </div>
@@ -187,7 +189,7 @@
 
   const sortedNews = () => [...(C.news || [])].sort((a, b) => (b.pinned - a.pinned) || String(b.date).localeCompare(String(a.date)));
   const newsFeature = (n) => `<a class="news-feature" href="#/news/${esc(n.id)}">
-      <div class="img" style="${n.image ? `background-image:url('${esc(U.safeUrl(n.image))}')` : ''}"></div>
+      <div class="img" style="${n.image ? `background-image:url('${esc(U.src(n.image))}')` : ''}"></div>
       <div class="bd"><div class="meta"><span class="tag dark">${esc(n.category || 'News')}</span>${fmtDate(n.date)}</div>
       <h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p></div></a>`;
   const newsItem = (n) => `<a class="news-item" href="#/news/${esc(n.id)}"><div class="meta"><span class="tag">${esc(n.category || 'News')}</span>${fmtDate(n.date)}</div>
@@ -215,13 +217,14 @@
     const groups = {};
     (C.departments || []).forEach((d) => (groups[d.group || 'Other'] = groups[d.group || 'Other'] || []).push(d));
     return {
-      html: pageHero('State Council', '国务院', [['departments', 'Departments']]) + `
+      html: pageHero('Ministries', '国务院组成部门', [['ministries', 'Ministries']]) + `
       <section class="sec"><div class="wrap">
-        <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="dq" placeholder="Search Departments"></div></div>
-        <div id="dlist">${Object.entries(groups).map(([g, ds]) => `<div class="dept-group" data-g><h3>${esc(g)}</h3><div class="grid-3">
-          ${ds.map((d) => `<a class="card dept" data-s="${esc((d.name + ' ' + d.nameZh + ' ' + d.abbr).toLowerCase())}" href="#/departments/${esc(d.id)}">
-            <div class="ab">${esc((d.nameZh || d.name || '?').slice(0, 1))}</div>
-            <div><div class="nm">${esc(d.name)}</div><div class="zh">${esc(d.nameZh)}${d.abbr ? ` · ${esc(d.abbr)}` : ''}</div></div></a>`).join('')}
+        <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="dq" placeholder="Search Ministries"></div></div>
+        <div id="dlist">${Object.entries(groups).map(([g, ds]) => `<div class="dept-group" data-g><h3>${esc(U.title(g))}</h3><div class="grid-3">
+          ${ds.map((d) => `<a class="card min-card" data-s="${esc((d.name + ' ' + d.nameZh + ' ' + d.abbr).toLowerCase())}" href="#/ministries/${esc(d.id)}">
+            <div class="bn">${d.banner ? `<img src="${esc(U.src(d.banner))}" alt="" loading="lazy">` : `<span class="glyph">${esc(zhGlyph(d))}</span>`}</div>
+            <div class="bd"><div class="ab">${d.logo ? `<img src="${esc(U.src(d.logo))}" alt="">` : esc(zhGlyph(d))}</div>
+            <div><div class="nm">${esc(d.name)}</div><div class="zh">${esc(d.nameZh)}${d.abbr ? ` · ${esc(d.abbr)}` : ''}</div></div></div></a>`).join('')}
         </div></div>`).join('')}</div>
       </div></section>`,
       after() {
@@ -239,10 +242,10 @@
     const d = (C.departments || []).find((x) => x.id === id);
     if (!d) return notFound();
     return {
-      html: pageHero(d.name, d.nameZh, [['departments', 'Departments'], ['', d.abbr || d.name]]) + `
+      html: pageHero(d.name, d.nameZh, [['ministries', 'Ministries'], ['', d.abbr || d.name]], { bg: d.banner, logo: d.logo }) + `
       <div class="wrap"><div class="article">
         <div class="prose">${d.summary ? `<p style="font-size:19px;color:var(--ink)">${esc(d.summary)}</p>` : ''}${md(d.body)}
-          ${d.link ? `<p><a class="btn btn-red" style="text-decoration:none;color:#fff" href="${esc(U.safeUrl(d.link))}">Visit ${esc(d.abbr || 'Department')} ${icon('arrow')}</a></p>` : ''}</div>
+          ${d.link ? `<p><a class="btn btn-red" style="text-decoration:none;color:#fff" href="${esc(U.safeUrl(d.link))}">Visit ${esc(d.abbr || 'Ministry')} ${icon('arrow')}</a></p>` : ''}</div>
         <aside class="aside"><div class="card"><dl>
           <div><dt>Department</dt><dd>${esc(d.name)}</dd></div>
           <div><dt>Chinese Name</dt><dd class="zh">${esc(d.nameZh)}</dd></div>
@@ -291,7 +294,7 @@
     return {
       html: pageHero(n.title, '', [['news', 'News'], ['', n.category || 'News']]) + `
       <div class="wrap"><div class="article">
-        <div class="prose">${n.image ? `<img src="${esc(U.safeUrl(n.image))}" alt="" style="border-radius:14px;margin-bottom:28px">` : ''}
+        <div class="prose">${n.image ? `<img src="${esc(U.src(n.image))}" alt=""" style="border-radius:14px;margin-bottom:28px">` : ''}
           ${n.summary ? `<p style="font-size:19px;color:var(--ink)">${esc(n.summary)}</p>` : ''}${md(n.body)}</div>
         <aside class="aside"><div class="card"><dl>
           <div><dt>Published</dt><dd>${fmtDate(n.date)}</dd></div>
@@ -332,6 +335,85 @@
           <div><dt>Status</dt><dd>${esc(d.status || 'In Force')}</dd></div>
           ${d.link ? `<div><dt>Original</dt><dd><a class="link" href="${esc(U.safeUrl(d.link))}" target="_blank" rel="noopener">Open ${icon('external')}</a></dd></div>` : ''}
         </dl></div></aside></div></div>`
+    };
+  }
+
+
+  /* ---------- Armed Forces ---------- */
+  const MIL = () => C.military || (window.DEFAULTS && DEFAULTS.military) || { command: [], branches: [] };
+  const TYPE_ORDER = ['Service', 'Arm', 'Armed Police', 'Other'];
+  const TYPE_HEAD = { Service: ['Services', '军种', 'Four Services'], Arm: ['Arms', '兵种', 'Four Arms'], 'Armed Police': ['Armed Police', '武警', 'People’s Armed Police'], Other: ['Other Forces', '其他', 'Other Forces'] };
+  const glyph = (b) => esc((b.nameZh || '').replace(/^中国人民(解放军)?/, '').replace(/^军事/, '').slice(0, 1) || (b.abbr || '?').slice(0, 1));
+  const sliderHtml = (slides, auto = 6000, cls = '') => `<div class="slider ${cls}" data-autoplay="${auto}"><div class="sl-track">${slides}</div>
+      <button type="button" class="sl-prev" aria-label="Previous">${icon('chevL')}</button><button type="button" class="sl-next" aria-label="Next">${icon('chevR')}</button><div class="sl-dots"></div></div>`;
+  const orgNode = (p, extra = '', style = '') => `<div class="org-node ${extra}" style="${style}"><div class="av">${p.image ? `<img src="${esc(U.src(p.image))}" alt="">` : `<svg viewBox="0 0 15 10">${U.stars('#9E0B22')}</svg>`}</div>
+      <div class="t">${esc(p.title)}</div>${p.titleZh ? `<div class="tz">${esc(p.titleZh)}</div>` : ''}<div class="n">${esc(p.name || 'Vacant')}</div>${U.handles(p.roblox, p.discord)}${p._branch || ''}</div>`;
+  const tiersHtml = (groups) => `<div class="org">${groups.filter((g) => g.length).map((g) => `<div class="org-tier${g.length > 1 ? ' multi' : ''}">${g.join('')}</div>`).join('')}</div>`;
+
+  function military() {
+    const m = MIL();
+    const br = m.branches || [];
+    const levels = {};
+    (m.command || []).forEach((p) => (levels[p.level || '1'] = levels[p.level || '1'] || []).push(orgNode(p)));
+    const tiers = Object.keys(levels).sort().map((k) => levels[k]);
+    const heads = br.filter((b) => (b.leaders || [])[0]).map((b) => orgNode({ ...b.leaders[0], _branch: `<div class="bl">${esc(b.abbr || b.name)}</div>` }, 'branch-node', `--bc:${esc(b.color || '#C8102E')}`));
+    const grouped = TYPE_ORDER.map((t) => [t, br.filter((b) => (b.type || 'Other') === t)]).filter(([, l]) => l.length);
+    return {
+      html: pageHero('Armed Forces', '中国人民解放军', [['military', 'Armed Forces']], { sub: m.intro }) + `
+      ${br.length ? `<section class="sec" style="padding-bottom:0"><div class="wrap">${sliderHtml(br.map((b) => `<div class="sl-slide">
+          <div class="bg" style="background-color:${esc(b.color || '#3A050D')};${b.banner ? `background-image:url('${esc(U.src(b.banner))}')` : `background-image:linear-gradient(135deg, ${esc(b.color || '#3A050D')}, #0b0c10)`}"></div>
+          <div class="cap"><div class="zh">${esc(b.nameZh)}</div><h3>${esc(b.name)}</h3>${b.motto || b.summary ? `<p>${esc(b.motto || b.summary)}</p>` : '<p></p>'}
+          <a class="btn btn-red" href="#/military/${esc(b.id)}">View Branch ${icon('arrow')}</a></div></div>`).join(''))}</div></section>` : ''}
+
+      <section class="sec"><div class="wrap">
+        ${secHead('Chain of Command', '指挥体系', 'Central Military Commission')}
+        ${tiersHtml(tiers)}
+        ${heads.length ? `<div class="org" style="padding-top:0"><div class="org-tier" style="padding-top:34px"></div></div>
+          <div class="eyebrow" style="text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:4px 0 18px">Commanders of Services & Arms</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;justify-items:center" class="org-heads">${heads.join('')}</div>` : ''}
+      </div></section>
+
+      ${grouped.map(([t, list], gi) => `<section class="sec ${gi % 2 === 0 ? 'alt' : ''}"><div class="wrap">
+        ${secHead(TYPE_HEAD[t][0], TYPE_HEAD[t][1], list.length === 4 ? TYPE_HEAD[t][2] : TYPE_HEAD[t][0])}
+        <div class="grid-${list.length === 4 ? 4 : 3}">${list.map(branchCard).join('')}</div>
+      </div></section>`).join('')}
+
+      ${m.enlistLink ? `<section class="sec"><div class="wrap"><div class="mofa-teaser"><div class="bd"><div class="tag dark" style="align-self:flex-start">征兵 · Recruitment</div>
+        <h2>Serve the Republic</h2><a class="btn btn-red" style="align-self:flex-start" href="${esc(U.safeUrl(m.enlistLink))}" target="_blank" rel="noopener">${icon('shield')} Enlist Now</a></div>
+        <div class="mapbox" style="display:grid;place-items:center"><svg viewBox="0 0 15 10" style="width:46%;opacity:.9">${U.stars('#FFDE00')}</svg></div></div></div></section>` : ''}`
+    };
+  }
+
+  const branchCard = (b) => `<a class="card branch-card" href="#/military/${esc(b.id)}">
+      <div class="bn" style="background:linear-gradient(135deg, ${esc(b.color || '#3A050D')}, #0b0c10)">${b.banner ? `<img class="cover" src="${esc(U.src(b.banner))}" alt="" loading="lazy">` : `<span class="glyph">${glyph(b)}</span>`}
+        <div class="em">${b.emblem ? `<img src="${esc(U.src(b.emblem))}" alt="">` : `<b>${esc(b.abbr || '')}</b>`}</div></div>
+      <div class="bd"><span class="tag gray">${esc(U.title(b.type || 'Other'))}</span><h3>${esc(b.name)}</h3><div class="zh">${esc(b.nameZh)}</div>${b.summary ? `<p>${esc(b.summary)}</p>` : ''}</div></a>`;
+
+  function branchPage(id) {
+    const m = MIL();
+    const b = (m.branches || []).find((x) => x.id === id);
+    if (!b) return notFound();
+    const L = b.leaders || [];
+    const gal = (b.gallery || []).filter((g) => g.image);
+    const others = (m.branches || []).filter((x) => x.id !== id);
+    const enlist = b.enlistLink || m.enlistLink;
+    return {
+      html: pageHero(b.name, b.nameZh, [['military', 'Armed Forces'], ['', b.abbr || b.name]], { bg: b.banner, logo: b.emblem, color: b.color, sub: b.motto }) + `
+      ${gal.length ? `<section class="sec" style="padding-bottom:0"><div class="wrap">${sliderHtml(gal.map((g) => `<div class="sl-slide photo"><div class="bg" style="background-image:url('${esc(U.src(g.image))}')"></div>${g.caption ? `<div class="cap"><p>${esc(g.caption)}</p></div>` : ''}</div>`).join(''), 5000)}</div></section>` : ''}
+      <div class="wrap"><div class="article">
+        <div class="prose">${b.summary ? `<p style="font-size:19px;color:var(--ink)">${esc(b.summary)}</p>` : ''}${md(b.body)}</div>
+        <aside class="aside"><div class="card"><dl>
+          <div><dt>Type</dt><dd>${esc(U.title(b.type || 'Other'))}</dd></div>
+          ${b.abbr ? `<div><dt>Abbreviation</dt><dd>${esc(b.abbr)}</dd></div>` : ''}
+          ${b.founded ? `<div><dt>Founded</dt><dd>${fmtDate(b.founded)}</dd></div>` : ''}
+          ${L[0] ? `<div><dt>${esc(L[0].title)}</dt><dd>${esc(L[0].name || 'Vacant')}${U.handles(L[0].roblox, L[0].discord)}</dd></div>` : ''}
+          ${b.discord ? `<div><dt>Discord Server</dt><dd><a class="link" href="${esc(U.safeUrl(b.discord))}" target="_blank" rel="noopener">Open ${icon('external')}</a></dd></div>` : ''}
+          ${b.robloxGroup ? `<div><dt>Roblox Group</dt><dd><a class="link" href="${esc(U.safeUrl(b.robloxGroup))}" target="_blank" rel="noopener">Open ${icon('external')}</a></dd></div>` : ''}
+        </dl>${enlist ? `<a class="btn btn-red" style="margin-top:20px;width:100%;justify-content:center" href="${esc(U.safeUrl(enlist))}" target="_blank" rel="noopener">${icon('shield')} Enlist</a>` : ''}</div></aside>
+      </div></div>
+      ${L.length ? `<section class="sec alt"><div class="wrap">${secHead('Leadership', '领导', 'Branch Command')}${tiersHtml([L.slice(0, 1).map((p) => orgNode(p)), L.slice(1).map((p) => orgNode(p))])}</div></section>` : ''}
+      ${others.length ? `<section class="sec"><div class="wrap">${secHead('Armed Forces', '中国人民解放军', 'Other Branches', ['#/military', 'All Branches'])}
+        <div class="grid-4">${others.slice(0, 4).map(branchCard).join('')}</div></div></section>` : ''}`
     };
   }
 
@@ -809,7 +891,8 @@
     switch (a) {
       case undefined: r = home(); break;
       case 'government': r = government(); break;
-      case 'departments': r = b ? department(b) : departments(); break;
+      case 'departments': case 'ministries': active = 'ministries'; r = b ? department(b) : departments(); break;
+      case 'military': r = b ? branchPage(b) : military(); break;
       case 'news': r = b ? article((C.news || []).find((n) => n.id === b)) : news(); break;
       case 'documents': r = b ? documentPage(b) : documents(); break;
       case 'mofa': r = b === 'archive' && c ? archiveDoc(c) : mofa(b || ''); break;
@@ -832,6 +915,7 @@
     UI.enhance(app);
     UI.reveal(app);
     UI.countUp(app);
+    app.querySelectorAll('.slider').forEach(UI.slider);
   }
 
   async function start() {

@@ -113,6 +113,9 @@
       down: '<path d="m6 9 6 6 6-6"/>',
       trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
       upload: '<path d="M12 16V4M6 10l6-6 6 6M4 20h16"/>',
+      chevL: '<path d="m15 6-6 6 6 6"/>',
+      chevR: '<path d="m9 6 6 6-6 6"/>',
+      star: '<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
       roblox: '<path d="M6.6 2.8 21.2 6.6 17.4 21.2 2.8 17.4z"/><path d="m10.6 9.4 4 1-1 4-4-1z"/>'
     }[name] || '';
     return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -122,6 +125,16 @@
   U.handles = (roblox, discord) => {
     if (!roblox && !discord) return '';
     return `<div class="handles">${roblox ? `<a href="https://www.roblox.com/search/users?keyword=${encodeURIComponent(roblox)}" target="_blank" rel="noopener" title="Roblox">${U.icon('roblox')}${U.esc(roblox)}</a>` : ''}${discord ? `<span title="Discord">${U.icon('discord')}${U.esc(discord)}</span>` : ''}</div>`;
+  };
+
+  // Image source: in-memory previews (fresh uploads), data: images, or safe URLs
+  window.__imgCache = window.__imgCache || {};
+  U.src = (u) => {
+    u = String(u || '').trim();
+    if (!u) return '';
+    if (window.__imgCache[u]) return window.__imgCache[u];
+    if (/^data:image\//i.test(u)) return u;
+    return U.safeUrl(u);
   };
 
   U.get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);

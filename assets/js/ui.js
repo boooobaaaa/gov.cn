@@ -354,5 +354,111 @@
     });
   };
 
+  /* ---------- Slider ---------- */
+  UI.slider = (el) => {
+    if (!el || el._sl) return;
+    const track = el.querySelector('.sl-track');
+    const slides = [...track.children];
+    const n = slides.length;
+    let i = 0, timer = null;
+    const dots = el.querySelector('.sl-dots');
+    if (dots) dots.innerHTML = slides.map((_, j) => `<button type="button" aria-label="Slide ${j + 1}"></button>`).join('');
+    const go = (j, user) => {
+      i = (j + n) % n;
+      track.style.transform = `translateX(${-i * 100}%)`;
+      slides.forEach((s2, k) => s2.classList.toggle('on', k === i));
+      if (dots) [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+      if (user) restart();
+    };
+    const auto = +el.dataset.autoplay || 0;
+    const restart = () => { clearInterval(timer); if (auto && n > 1 && !reduce()) timer = setInterval(() => { if (el.isConnected) go(i + 1); else clearInterval(timer); }, auto); };
+    if (n < 2) el.classList.add('single');
+    el.querySelector('.sl-prev')?.addEventListener('click', () => go(i - 1, true));
+    el.querySelector('.sl-next')?.addEventListener('click', () => go(i + 1, true));
+    if (dots) dots.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go([...dots.children].indexOf(b), true); });
+    el.addEventListener('mouseenter', () => clearInterval(timer));
+    el.addEventListener('mouseleave', restart);
+    el.tabIndex = 0;
+    el.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(i - 1, true); if (e.key === 'ArrowRight') go(i + 1, true); });
+    // swipe
+    let x0 = null, dx = 0;
+    track.addEventListener('pointerdown', (e) => { if (e.target.closest('a,button')) return; x0 = e.clientX; dx = 0; track.style.transition = 'none'; track.setPointerCapture(e.pointerId); });
+    track.addEventListener('pointermove', (e) => { if (x0 == null) return; dx = e.clientX - x0; track.style.transform = `translateX(calc(${-i * 100}% + ${dx}px))`; });
+    const end = () => { if (x0 == null) return; track.style.transition = ''; x0 = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1), true); else go(i); };
+    track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
+    el._sl = { go };
+    go(0); restart();
+  };
+
+  /* ---------- Image cropper ---------- */
+  // Opens a modal; resolves { blob, dataURL, crop } or null when cancelled.
+  UI.crop = ({ src, ratio = 3, outW = 1600, type = 'image/jpeg', init = null, title = 'Adjust Image' }) => new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onerror = () => { U.toast('This image could not be loaded for cropping. Upload it again.', 'err'); resolve(null); };
+    img.onload = () => {
+      const m = document.createElement('div');
+      m.className = 'modal';
+      m.innerHTML = `<div class="modal-card crop-card"><div class="modal-head"><h3>${esc(title)}</h3><button type="button" class="x" data-c aria-label="Close">${U.icon('close')}</button></div>
+        <div class="crop-stage"><div class="crop-frame"><img alt="" draggable="false"></div></div>
+        <div class="crop-ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M8 11h6"/></svg>
+          <input type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6"/></svg></div>
+        <div class="modal-foot"><button type="button" class="btn btn-line btn-sm" data-r>Reset</button><span style="flex:1"></span>
+          <button type="button" class="btn btn-line btn-sm" data-c>Cancel</button><button type="button" class="btn btn-red btn-sm" data-save>Save</button></div></div>`;
+      document.body.appendChild(m);
+      requestAnimationFrame(() => m.classList.add('show'));
+      const frame = m.querySelector('.crop-frame'), im = frame.querySelector('img'), range = m.querySelector('input[type=range]');
+      im.src = img.src;
+      const W = img.naturalWidth, H = img.naturalHeight;
+      let fw, fh, base, z = 1, x = 0, y = 0; // x,y: image offset in frame px
+      const layout = () => {
+        const maxW = Math.min(760, window.innerWidth - 64), maxH = Math.min(460, window.innerHeight - 260);
+        fw = Math.min(maxW, maxH * ratio); fh = fw / ratio;
+        frame.style.width = fw + 'px'; frame.style.height = fh + 'px';
+        base = Math.max(fw / W, fh / H);
+      };
+      const clamp = () => { const s2 = base * z; x = Math.min(0, Math.max(fw - W * s2, x)); y = Math.min(0, Math.max(fh - H * s2, y)); };
+      const draw = () => { clamp(); const s2 = base * z; im.style.width = W * s2 + 'px'; im.style.height = H * s2 + 'px'; im.style.transform = `translate(${x}px,${y}px)`; };
+      const center = () => { z = 1; range.value = 1; const s2 = base; x = (fw - W * s2) / 2; y = (fh - H * s2) / 2; draw(); };
+      layout();
+      if (init && init.z) { z = init.z; range.value = z; const s2 = base * z; x = -init.x * W * s2; y = -init.y * H * s2; draw(); } else center();
+      const zoomAt = (nz, cx = fw / 2, cy = fh / 2) => {
+        nz = Math.max(1, Math.min(4, nz));
+        const s1 = base * z, s2 = base * nz;
+        const ix = (cx - x) / s1, iy = (cy - y) / s1;
+        z = nz; x = cx - ix * s2; y = cy - iy * s2; range.value = z; draw();
+      };
+      range.oninput = () => zoomAt(+range.value);
+      frame.addEventListener('wheel', (e) => { e.preventDefault(); const r = frame.getBoundingClientRect(); zoomAt(z * (e.deltaY < 0 ? 1.08 : 0.92), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+      let drag = null;
+      frame.addEventListener('pointerdown', (e) => { drag = { px: e.clientX, py: e.clientY, x, y }; frame.setPointerCapture(e.pointerId); frame.classList.add('grab'); });
+      frame.addEventListener('pointermove', (e) => { if (!drag) return; x = drag.x + e.clientX - drag.px; y = drag.y + e.clientY - drag.py; draw(); });
+      const up = () => { drag = null; frame.classList.remove('grab'); };
+      frame.addEventListener('pointerup', up); frame.addEventListener('pointercancel', up);
+      const close = (val) => { m.classList.remove('show'); setTimeout(() => m.remove(), 200); document.removeEventListener('keydown', onKey); resolve(val); };
+      const onKey = (e) => { if (e.key === 'Escape') close(null); };
+      document.addEventListener('keydown', onKey);
+      m.querySelectorAll('[data-c]').forEach((b) => (b.onclick = () => close(null)));
+      m.addEventListener('mousedown', (e) => { if (e.target === m) close(null); });
+      m.querySelector('[data-r]').onclick = center;
+      m.querySelector("[data-save]").onclick = () => {
+        const s2 = base * z;
+        const sx = -x / s2, sy = -y / s2, sw = fw / s2, sh = fh / s2;
+        const ow = Math.round(Math.min(outW, sw * 2)), oh = Math.round(ow / ratio);
+        const c = document.createElement('canvas'); c.width = ow; c.height = oh;
+        const ctx = c.getContext('2d');
+        ctx.imageSmoothingQuality = 'high';
+        if (type === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, ow, oh); }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, ow, oh);
+        try {
+          const dataURL = c.toDataURL(type, 0.86);
+          c.toBlob((blob) => close({ blob, dataURL, crop: { x: sx / W, y: sy / H, z } }), type, 0.86);
+        } catch (err) { U.toast('This image is hosted elsewhere and cannot be cropped. Upload it instead.', 'err'); close(null); }
+      };
+    };
+    img.src = src;
+  });
+
   window.UI = UI;
 })();
