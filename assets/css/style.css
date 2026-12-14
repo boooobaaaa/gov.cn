@@ -513,3 +513,7 @@ a.card.rv.in:hover { transform: translateY(-2px); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .rv { opacity: 1; transform: none; }
 }
+
+.dd-create { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: #FBFAF8; }
+.dd-create input { flex: 1; min-width: 0; padding: 7px 10px !important; }
+.dd-create .btn .ic { width: 15px; height: 15px; }

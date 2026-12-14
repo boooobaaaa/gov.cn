@@ -45,6 +45,21 @@
     return dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   };
 
+  // Title Case for interface labels (minor words stay lowercase unless first)
+  const SMALL = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'from', 'in', 'into', 'nor', 'of', 'on', 'or', 'per', 'the', 'to', 'via', 'vs', 'with']);
+  U.title = (str) => {
+    const src = String(str ?? '');
+    const re = /[A-Za-z\u00C0-\u024F][A-Za-z\u00C0-\u024F']*/g;
+    const ms = [...src.matchAll(re)];
+    const lastI = ms.length ? ms[ms.length - 1].index : -1;
+    return src.replace(re, (w, i) => {
+      if (w === w.toUpperCase() || /[A-Z]/.test(w.slice(1))) return w;
+      const lw = w.toLowerCase();
+      if (i > 0 && i !== lastI && SMALL.has(lw)) return lw;
+      return w[0].toUpperCase() + w.slice(1);
+    });
+  };
+
   U.uid = (p = 'x') => p + Math.random().toString(36).slice(2, 9);
 
   // Five-pointed star polygon points

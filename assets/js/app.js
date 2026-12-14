@@ -48,7 +48,6 @@
         <nav>
           ${s.discordInvite ? `<a href="${esc(U.safeUrl(s.discordInvite))}" target="_blank" rel="noopener">Discord</a>` : ''}
           ${s.gameLink ? `<a class="hide-sm" href="${esc(U.safeUrl(s.gameLink))}" target="_blank" rel="noopener">Play</a>` : ''}
-          <a href="#/admin">Staff Login</a>
         </nav>
       </div></div>
       <header class="header"><div class="wrap">
@@ -93,8 +92,8 @@
   }
 
   const secHead = (eyebrow, zh, title, link) => `<div class="sec-head"><div>
-      <div class="eyebrow">${esc(eyebrow)}${zh ? `<span class="zh">${esc(zh)}</span>` : ''}</div><h2>${esc(title)}</h2></div>
-      ${link ? `<a class="link" href="${link[0]}">${esc(link[1])} ${icon('arrow')}</a>` : ''}</div>`;
+      <div class="eyebrow">${esc(eyebrow)}${zh ? `<span class="zh">${esc(zh)}</span>` : ''}</div><h2>${esc(U.title(title))}</h2></div>
+      ${link ? `<a class="link" href="${link[0]}">${esc(U.title(link[1]))} ${icon('arrow')}</a>` : ''}</div>`;
 
   const avatar = (img) => img ? `<img src="${esc(U.safeUrl(img))}" alt="" loading="lazy">` : `<svg viewBox="0 0 15 10">${U.stars('#9E0B22')}</svg>`;
 
@@ -160,19 +159,19 @@
         <div class="mofa-teaser">
           <div class="bd">
             <div class="tag dark" style="align-self:flex-start">外交部 · Ministry of Foreign Affairs</div>
-            <h2>Friends across the Roblox world</h2>
-            <p>${activeRels().length} diplomatic partner${activeRels().length === 1 ? '' : 's'} · ${embassies} embass${embassies === 1 ? 'y' : 'ies'} abroad</p>
-            <a class="btn btn-red" href="#/mofa" style="align-self:flex-start">${icon('globe')} Open the diplomatic map</a>
+            <h2>Our Strategic Diplomacies</h2>
+            <p>${activeRels().length} Diplomatic Partner${activeRels().length === 1 ? '' : 's'} · ${embassies} Embass${embassies === 1 ? 'y' : 'ies'} Abroad</p>
+            <a class="btn btn-red" href="#/mofa" style="align-self:flex-start">${icon('globe')} Open the Diplomatic Map</a>
           </div>
           <div class="mapbox" id="miniMap"></div>
         </div>
       </div></section>
 
       <section class="sec alt"><div class="wrap"><div class="cta-panel">
-        <div class="card"><div class="ico">${icon('discord')}</div><h3>Need assistance?</h3><p>Officers and staff are available on our Discord server.</p>
+        <div class="card"><div class="ico">${icon('discord')}</div><h3>Need Assistance?</h3><p>Officers and staff are available on our Discord server.</p>
           ${s.discordInvite ? `<a class="btn btn-dark" href="${esc(U.safeUrl(s.discordInvite))}" target="_blank" rel="noopener">Join the Discord ${icon('external')}</a>` : ''}</div>
         <div class="card"><div class="ico">${icon('mail')}</div><h3>Letters & Visits</h3><p>Submit a complaint, proposal or request to the National Public Complaints and Proposals Administration.</p>
-          <a class="btn btn-red" href="#/petitions">Lodge a letter ${icon('arrow')}</a></div>
+          <a class="btn btn-red" href="#/petitions">Lodge a Letter ${icon('arrow')}</a></div>
       </div></div></section>`;
     return {
       html, after() {
@@ -181,7 +180,7 @@
       }
     };
   }
-  const svc = (href, ic, t, d) => `<a class="card" href="${href}"><div class="ico">${icon(ic)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></a>`;
+  const svc = (href, ic, t, d) => `<a class="card" href="${href}"><div class="ico">${icon(ic)}</div><h3>${esc(U.title(t))}</h3><p>${esc(d)}</p></a>`;
   const leaderCard = (l) => `<div class="leader"><div class="ph">${avatar(l.image)}</div><div class="bd">
       <div class="t">${esc(l.title)}</div>${l.titleZh ? `<div class="tz">${esc(l.titleZh)}</div>` : ''}
       <div class="n">${esc(l.name || 'Vacant')}</div>${U.handles(l.roblox, l.discord)}</div></div>`;
@@ -218,7 +217,7 @@
     return {
       html: pageHero('State Council', '国务院', [['departments', 'Departments']]) + `
       <section class="sec"><div class="wrap">
-        <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="dq" placeholder="Search departments"></div></div>
+        <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="dq" placeholder="Search Departments"></div></div>
         <div id="dlist">${Object.entries(groups).map(([g, ds]) => `<div class="dept-group" data-g><h3>${esc(g)}</h3><div class="grid-3">
           ${ds.map((d) => `<a class="card dept" data-s="${esc((d.name + ' ' + d.nameZh + ' ' + d.abbr).toLowerCase())}" href="#/departments/${esc(d.id)}">
             <div class="ab">${esc((d.nameZh || d.name || '?').slice(0, 1))}</div>
@@ -243,10 +242,10 @@
       html: pageHero(d.name, d.nameZh, [['departments', 'Departments'], ['', d.abbr || d.name]]) + `
       <div class="wrap"><div class="article">
         <div class="prose">${d.summary ? `<p style="font-size:19px;color:var(--ink)">${esc(d.summary)}</p>` : ''}${md(d.body)}
-          ${d.link ? `<p><a class="btn btn-red" style="text-decoration:none;color:#fff" href="${esc(U.safeUrl(d.link))}">Visit ${esc(d.abbr || 'department')} ${icon('arrow')}</a></p>` : ''}</div>
+          ${d.link ? `<p><a class="btn btn-red" style="text-decoration:none;color:#fff" href="${esc(U.safeUrl(d.link))}">Visit ${esc(d.abbr || 'Department')} ${icon('arrow')}</a></p>` : ''}</div>
         <aside class="aside"><div class="card"><dl>
           <div><dt>Department</dt><dd>${esc(d.name)}</dd></div>
-          <div><dt>Chinese name</dt><dd class="zh">${esc(d.nameZh)}</dd></div>
+          <div><dt>Chinese Name</dt><dd class="zh">${esc(d.nameZh)}</dd></div>
           ${d.abbr ? `<div><dt>Abbreviation</dt><dd>${esc(d.abbr)}</dd></div>` : ''}
           <div><dt>Category</dt><dd>${esc(d.group)}</dd></div>
           <div><dt>${esc(d.headTitle || 'Head')}</dt><dd>${esc(d.head || 'Vacant')}${U.handles(d.headRoblox, d.headDiscord)}</dd></div>
@@ -262,7 +261,7 @@
     return {
       html: pageHero('Press Releases', '新闻发布', [['news', 'News']]) + `
       <section class="sec"><div class="wrap">
-        <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="nq" placeholder="Search press releases"></div>
+        <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="nq" placeholder="Search Press Releases"></div>
           <div class="chips" id="nc"><button class="chip on" data-c="">All</button>${cats.map((c) => `<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
         <div class="grid-2" id="nl">${all.map((n) => `<a class="card" data-c="${esc(n.category || 'News')}" data-s="${esc((n.title + ' ' + n.summary).toLowerCase())}" href="#/news/${esc(n.id)}">
           <div class="meta" style="margin-bottom:10px"><span class="tag">${esc(n.category || 'News')}</span>${fmtDate(n.date)}${n.pinned ? '<span class="tag gold">Pinned</span>' : ''}</div>
@@ -297,8 +296,8 @@
         <aside class="aside"><div class="card"><dl>
           <div><dt>Published</dt><dd>${fmtDate(n.date)}</dd></div>
           <div><dt>Category</dt><dd>${esc(n.category || 'News')}</dd></div>
-          ${n.source ? `<div><dt>Issued by</dt><dd>${esc(n.source)}</dd></div>` : ''}
-        </dl><a class="link" style="margin-top:20px" href="#/news">All press releases ${icon('arrow')}</a></div></aside>
+          ${n.source ? `<div><dt>Issued By</dt><dd>${esc(n.source)}</dd></div>` : ''}
+        </dl><a class="link" style="margin-top:20px" href="#/news">All Press Releases ${icon('arrow')}</a></div></aside>
       </div></div>`
     };
   }
@@ -309,7 +308,7 @@
     return {
       html: pageHero('Laws & Documents', '国家法律法规数据库', [['documents', 'Documents']]) + `
       <section class="sec"><div class="wrap">
-        <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="lq" placeholder="Search by title or code"></div>
+        <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="lq" placeholder="Search by Title or Code"></div>
           <div class="chips" id="lc"><button class="chip on" data-c="">All</button>${types.map((t) => `<button class="chip" data-c="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>
         ${docs.length ? `<table class="table"><thead><tr><th>Title</th><th class="hide-sm">Code</th><th class="hide-sm">Type</th><th>Date</th><th class="hide-sm">Status</th></tr></thead>
         <tbody id="ll">${docs.map((d) => `<tr class="clickable" data-href="#/documents/${esc(d.id)}" data-c="${esc(d.type || 'Document')}" data-s="${esc((d.title + ' ' + d.code).toLowerCase())}">
@@ -343,8 +342,8 @@
       <h3>${esc(r.nation)}</h3><div class="muted nation" style="font-size:13px;gap:8px">${UI.flag(r.country)}${esc(Countries.name(Countries.resolve(r.country)) || r.country)}</div>
       <div class="facts">
         ${r.since ? `<div><span>Established</span><b>${fmtDate(r.since)}</b></div>` : ''}
-        <div><span>Our embassy there</span>${yn(r.ourEmbassy)}</div>
-        <div><span>Their embassy here</span>${yn(r.theirEmbassy)}</div>
+        <div><span>Our Embassy There</span>${yn(r.ourEmbassy)}</div>
+        <div><span>Their Embassy Here</span>${yn(r.theirEmbassy)}</div>
         <div><span>Consulate</span>${yn(r.consulate)}</div>
         ${r.ambassador ? `<div><span>Ambassador</span><b style="text-align:right">${esc(r.ambassador)}${U.handles(r.ambassadorRoblox, r.ambassadorDiscord)}</b></div>` : ''}
         <div><span>Entry</span><b>${esc(entryText(r))}</b></div>
@@ -352,7 +351,7 @@
       ${r.notes ? `<p style="font-size:14px;color:var(--ink-2)">${esc(r.notes)}</p>` : ''}
       ${r.discord ? `<a class="btn btn-dark btn-sm" href="${esc(U.safeUrl(r.discord))}" target="_blank" rel="noopener">${icon('discord')} Their Discord</a>` : ''}`;
   }
-  const entryText = (r) => (r.entryRule || 'Visa required') + (r.entryRule === 'Visa-free' && r.entryDays ? ` (${r.entryDays} days)` : '');
+  const entryText = (r) => U.title(r.entryRule || 'Visa required') + (/^visa-free$/i.test(r.entryRule || '') && r.entryDays ? ` (${r.entryDays} Days)` : '');
 
   function mofa(tab = '') {
     const m = C.mofa || {};
@@ -369,7 +368,7 @@
           ${WorldMap.STATUSES.filter((s) => counts[s.name]).map((s) => `<button class="chip" data-s="${esc(s.name)}"><i class="sw" style="background:${s.color}"></i>${esc(s.name)} <span class="n">${counts[s.name]}</span></button>`).join('')}</div></div>
         <div class="mapwrap" id="bigMap" style="min-height:560px"></div>
         <div style="margin-top:36px">${secHead('Bilateral Relations', '双边关系', 'Countries & regions')}
-          <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="rq" placeholder="Search nations"></div></div>
+          <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="rq" placeholder="Search Nations"></div></div>
           ${R.length ? `<table class="table"><thead><tr><th>Nation</th><th>Status</th><th class="hide-sm">Since</th><th class="hide-sm">Embassy</th><th class="hide-sm">Entry</th></tr></thead>
           <tbody id="rl">${R.map((r) => `<tr class="clickable" data-id="${esc(r.id)}" data-s="${esc((r.nation + ' ' + r.country).toLowerCase())}" data-c="${esc(r.status)}">
             <td><div class="nation">${UI.flag(r.country, 'lg')}<div><b>${esc(r.nation)}</b><div class="muted" style="font-size:12.5px">${esc(Countries.name(Countries.resolve(r.country)) || r.country)}</div></div></div></td>
@@ -401,7 +400,7 @@
       };
     } else if (tab === 'embassies') {
       const ours = R.filter((r) => r.ourEmbassy || r.consulate), theirs = R.filter((r) => r.theirEmbassy);
-      const tbl = (list, ourSide) => list.length ? `<table class="table"><thead><tr><th>${ourSide ? 'Host nation' : 'Sending nation'}</th><th>Mission</th><th class="hide-sm">Head of mission</th><th></th></tr></thead><tbody>
+      const tbl = (list, ourSide) => list.length ? `<table class="table"><thead><tr><th>${ourSide ? 'Host Nation' : 'Sending Nation'}</th><th>Mission</th><th class="hide-sm">Head of Mission</th><th></th></tr></thead><tbody>
         ${list.map((r) => `<tr><td><span class="nation">${UI.flag(r.country)}<b>${esc(r.nation)}</b></span></td><td>${ourSide ? (r.ourEmbassy ? `Embassy of the ${esc(S().nationName)} in ${esc(r.nation)}` : `Consulate in ${esc(r.nation)}`) : `Embassy of ${esc(r.nation)}`}</td>
           <td class="hide-sm">${ourSide ? `${esc(r.ambassador || '—')}${U.handles(r.ambassadorRoblox, r.ambassadorDiscord)}` : '—'}</td><td style="text-align:right">${r.discord ? `<a class="link" href="${esc(U.safeUrl(r.discord))}" target="_blank" rel="noopener">Discord ${icon('external')}</a>` : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">None recorded.</div>';
       body = `${secHead('Missions Abroad', '驻外使领馆', 'Our embassies & consulates')}${tbl(ours, true)}
@@ -413,9 +412,9 @@
       const cnt = (c) => A.filter((a) => a.category === c).length;
       const targets = [...new Set(A.map((a) => a.target).filter(Boolean))].sort();
       body = `
-        <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="aq" placeholder="Search documents"></div>
-          <select id="at"><option value="">All nations</option>${targets.map((t) => `<option data-flag="${esc(flagOfNation(t))}">${esc(t)}</option>`).join('')}</select>
-          <select id="as"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="code">Code (A–Z)</option></select></div>
+        <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="aq" placeholder="Search Documents"></div>
+          <select id="at"><option value="">All Nations</option>${targets.map((t) => `<option data-flag="${esc(flagOfNation(t))}">${esc(t)}</option>`).join('')}</select>
+          <select id="as"><option value="new">Newest First</option><option value="old">Oldest First</option><option value="code">Code (A–Z)</option></select></div>
         <div class="chips" id="ac" style="margin-bottom:22px"><button class="chip on" data-c="">All <span class="n">${A.length}</span></button>
           ${allCats.map((c) => `<button class="chip" data-c="${esc(c)}">${esc(c)} <span class="n">${cnt(c)}</span></button>`).join('')}</div>
         <div class="muted" id="acount" style="font-size:13px;margin-bottom:12px"></div>
@@ -448,7 +447,7 @@
       <section class="sec" style="padding-top:40px"><div class="wrap">
         <div class="grid-4" style="margin-bottom:36px">
           ${miniStat('Minister', m.minister || 'Vacant', U.handles(m.ministerRoblox, m.ministerDiscord))}${miniStat('Spokesperson', m.spokesperson || 'Vacant', U.handles(m.spokespersonRoblox, m.spokespersonDiscord))}
-          ${miniStat('Diplomatic partners', activeRels().length)}${miniStat('Embassies abroad', R.filter((r) => r.ourEmbassy).length)}
+          ${miniStat('Diplomatic Partners', activeRels().length)}${miniStat('Embassies Abroad', R.filter((r) => r.ourEmbassy).length)}
         </div>
         <div class="tabs">${tabs.map(([k, l]) => `<a href="#/mofa${k ? '/' + k : ''}" class="${tab === k ? 'on' : ''}">${l}</a>`).join('')}</div>
         ${body}
@@ -493,10 +492,10 @@
       <section class="sec alt"><div class="wrap">
         ${secHead('Your Applications', '我的申请', 'Track & manage')}
         <div class="grid-3">
-          <a class="card" href="#/immigration/status"><div class="ico">${icon('clock')}</div><h3>Check status</h3><p>Look up an application by reference number.</p></a>
-          ${im.interviewLink ? `<a class="card" href="${esc(U.safeUrl(im.interviewLink))}" target="_blank" rel="noopener"><div class="ico">${icon('users')}</div><h3>Book an interview</h3><p>For naturalization applicants cleared by an officer.</p></a>`
-          : `<div class="card"><div class="ico">${icon('users')}</div><h3>Book an interview</h3><p>For naturalization applicants cleared by an officer.</p></div>`}
-          <div class="card"><div class="ico">${icon('passport')}</div><h3>On this device</h3>
+          <a class="card" href="#/immigration/status"><div class="ico">${icon('clock')}</div><h3>Check Status</h3><p>Look up an application by reference number.</p></a>
+          ${im.interviewLink ? `<a class="card" href="${esc(U.safeUrl(im.interviewLink))}" target="_blank" rel="noopener"><div class="ico">${icon('users')}</div><h3>Book an Interview</h3><p>For naturalization applicants cleared by an officer.</p></a>`
+          : `<div class="card"><div class="ico">${icon('users')}</div><h3>Book an Interview</h3><p>For naturalization applicants cleared by an officer.</p></div>`}
+          <div class="card"><div class="ico">${icon('passport')}</div><h3>On This Device</h3>
             ${mine.length ? `<div style="display:grid;gap:6px;margin-top:6px">${mine.slice(-4).reverse().map((a) => `<a class="link" href="#/immigration/status/${esc(a.ref)}"><span class="code">${esc(a.ref)}</span></a>`).join('')}</div>` : '<p>No applications submitted from this browser.</p>'}</div>
         </div>
       </div></section>
@@ -511,7 +510,7 @@
       <section class="sec alt"><div class="wrap">
         <div class="grid-2" style="align-items:start">
           <div>${secHead('Entry Rules', '入境政策', 'Check entry requirements')}
-            <div class="card"><div class="field"><label for="er">Nation of origin</label>
+            <div class="card"><div class="field"><label for="er">Nation of Origin</label>
               <select id="er" data-search><option value="">Select…</option>${nations.map((n) => `<option data-flag="${esc(flagOfNation(n))}">${esc(n)}</option>`).join('')}<option value="__other">Other</option></select></div>
               <div id="erOut" style="margin-top:16px"></div></div></div>
           <div>${secHead('Before You Apply', '申请须知', 'Rules & guidance')}
@@ -520,10 +519,10 @@
       </div></section>
 
       <section class="sec"><div class="wrap"><div class="cta-panel">
-        <div class="card"><div class="ico">${icon('discord')}</div><h3>Help & support</h3><p>Immigration officers are available on Discord. Refused applications may be resubmitted.</p>
-          ${im.supportLink ? `<a class="btn btn-dark" href="${esc(U.safeUrl(im.supportLink))}" target="_blank" rel="noopener">Contact an officer ${icon('external')}</a>` : ''}</div>
-        <div class="card"><div class="ico">${icon('users')}</div><h3>Find a guarantor</h3><p>Meet citizens in the community who can act as your guarantor for naturalization.</p>
-          ${im.sponsorLink ? `<a class="btn btn-red" href="${esc(U.safeUrl(im.sponsorLink))}" target="_blank" rel="noopener">Find a guarantor ${icon('external')}</a>` : ''}</div>
+        <div class="card"><div class="ico">${icon('discord')}</div><h3>Help & Support</h3><p>Immigration officers are available on Discord. Refused applications may be resubmitted.</p>
+          ${im.supportLink ? `<a class="btn btn-dark" href="${esc(U.safeUrl(im.supportLink))}" target="_blank" rel="noopener">Contact an Officer ${icon('external')}</a>` : ''}</div>
+        <div class="card"><div class="ico">${icon('users')}</div><h3>Find a Guarantor</h3><p>Meet citizens in the community who can act as your guarantor for naturalization.</p>
+          ${im.sponsorLink ? `<a class="btn btn-red" href="${esc(U.safeUrl(im.sponsorLink))}" target="_blank" rel="noopener">Find a Guarantor ${icon('external')}</a>` : ''}</div>
       </div></div></section>`,
       after() {
         const sel = document.getElementById('er'), out = document.getElementById('erOut');
@@ -531,9 +530,9 @@
           if (!sel.value) { out.innerHTML = ''; return; }
           const r = rels().find((x) => x.nation === sel.value);
           const rule = r ? r.entryRule || 'Visa required' : 'Visa required';
-          const cls = { 'Visa-free': 'ok', 'Visa on arrival': 'ok', 'Visa required': 'info', 'Entry banned': '' }[rule] ?? 'info';
-          out.innerHTML = `<div class="alert ${cls} filter-fade"><b>${esc(rule)}${r && rule === 'Visa-free' && r.entryDays ? ` · up to ${esc(r.entryDays)} days` : ''}</b>
-            ${rule === 'Entry banned' ? '' : rule === 'Visa required' ? `<div style="margin-top:6px"><a class="link" href="#/immigration/apply/visa">Apply for a visa ${icon('arrow')}</a></div>` : ''}</div>`;
+          const cls = { 'visa-free': 'ok', 'visa on arrival': 'ok', 'visa required': 'info', 'entry banned': '' }[rule.toLowerCase()] ?? 'info';
+          out.innerHTML = `<div class="alert ${cls} filter-fade"><b>${esc(U.title(rule))}${r && /^visa-free$/i.test(rule) && r.entryDays ? ` · Up to ${esc(r.entryDays)} Days` : ''}</b>
+            ${/^entry banned$/i.test(rule) ? '' : /^visa required$/i.test(rule) ? `<div style="margin-top:6px"><a class="link" href="#/immigration/apply/visa">Apply for a Visa ${icon('arrow')}</a></div>` : ''}</div>`;
         };
       }
     };
@@ -543,7 +542,7 @@
   const fld = (f) => {
     const id = 'f_' + f.k;
     const req = f.req ? ' required' : '';
-    const lab = `<label for="${id}">${esc(f.l)}${f.req ? ' <span class="req">*</span>' : ''}</label>`;
+    const lab = `<label for="${id}">${esc(U.title(f.l))}${f.req ? ' <span class="req">*</span>' : ''}</label>`;
     let input;
     if (f.t === 'select') input = `<select id="${id}" name="${f.k}"${req}><option value="">Select…</option>${f.o.map((o) => `<option>${esc(o)}</option>`).join('')}</select>`;
     else if (f.t === 'textarea') input = `<textarea id="${id}" name="${f.k}"${req}></textarea>`;
@@ -590,7 +589,7 @@
     steps.push({ n: 'Declaration', decl: true });
 
     const quiz = im.quiz || [];
-    const pane = (s, i) => `<div class="pane${i ? ' hidden' : ''}" data-i="${i}"><h2>${esc(s.n)}</h2>
+    const pane = (s, i) => `<div class="pane${i ? ' hidden' : ''}" data-i="${i}"><h2>${esc(U.title(s.n))}</h2>
       ${s.f ? `<div class="fields">${s.f.map(fld).join('')}</div>` : ''}
       ${s.quiz ? `<div id="quizBox">${quiz.map((q, qi) => `<div class="quiz-q"><div class="q">${qi + 1}. ${esc(q.q)}</div>
           ${q.options.map((o, oi) => `<label><input type="radio" name="quiz${qi}" value="${oi}"> ${esc(o)}</label>`).join('')}</div>`).join('')}</div>
@@ -601,12 +600,12 @@
           <label class="check"><input type="checkbox" required name="declContact"> I agree to be contacted on Discord about this application.</label></div>
           <div id="submitErr" class="alert hidden" style="margin-top:18px"></div>` : ''}
       <div class="form-actions">${i ? '<button type="button" class="btn btn-line" data-prev>Back</button>' : '<span></span>'}
-        ${i < steps.length - 1 ? '<button type="button" class="btn btn-red" data-next>Continue</button>' : '<button type="submit" class="btn btn-red" id="submitBtn">Submit application</button>'}</div></div>`;
+        ${i < steps.length - 1 ? '<button type="button" class="btn btn-red" data-next>Continue</button>' : '<button type="submit" class="btn btn-red" id="submitBtn">Submit Application</button>'}</div></div>`;
 
     return {
       html: pageHero(stage.name, stage.nameZh, [['immigration', 'Immigration'], ['', 'Apply']]) + `
       <div class="wrap"><div class="form-shell">
-        <ol class="steps" id="steps">${steps.map((s, i) => `<li class="${i ? '' : 'on'}"><b>${i + 1}</b>${esc(s.n)}</li>`).join('')}</ol>
+        <ol class="steps" id="steps">${steps.map((s, i) => `<li class="${i ? '' : 'on'}"><b>${i + 1}</b>${esc(U.title(s.n))}</li>`).join('')}</ol>
         <form class="form" id="appForm" novalidate>${steps.map(pane).join('')}</form>
         <datalist id="natList">${nations.map((n) => `<option value="${esc(n)}" data-flag="${esc(flagOfNation(n))}">`).join('')}</datalist>
       </div></div>`,
@@ -661,15 +660,15 @@
           try {
             const ref = await submit(payload, stage.name);
             const list = myApps(); list.push({ ref, type, submittedAt: payload.submittedAt }); localStorage.setItem('nia_apps', JSON.stringify(list));
-            form.innerHTML = `<div class="result"><div class="seal">${icon('check')}</div><h2>Application submitted</h2>
-              <p class="muted">Your reference number</p><div class="refno">${esc(ref)}</div>
+            form.innerHTML = `<div class="result"><div class="seal">${icon('check')}</div><h2>Application Submitted</h2>
+              <p class="muted">Your Reference Number</p><div class="refno">${esc(ref)}</div>
               <p class="muted" style="max-width:440px;margin:0 auto 22px">Keep this number. An immigration officer will contact you on Discord.</p>
-              <a class="btn btn-red" href="#/immigration/status/${esc(ref)}">Track this application</a></div>`;
+              <a class="btn btn-red" href="#/immigration/status/${esc(ref)}">Track This Application</a></div>`;
             lis.forEach((l) => { l.classList.remove('on'); l.classList.add('done'); });
           } catch (err) {
             const box = document.getElementById('submitErr');
             box.textContent = err.message; box.classList.remove('hidden');
-            btn.disabled = false; btn.textContent = 'Submit application';
+            btn.disabled = false; btn.textContent = 'Submit Application';
           }
         };
       }
@@ -712,9 +711,9 @@
     return {
       html: pageHero('Application Status', '申请进度查询', [['immigration', 'Immigration'], ['', 'Status']]) + `
       <section class="sec"><div class="wrap" style="max-width:760px">
-        <form class="card" id="stForm" style="display:flex;gap:10px;padding:16px"><input type="text" id="stRef" placeholder="Reference number, e.g. VSA-2026-ABC123" value="${esc(ref)}" style="text-transform:uppercase"><button class="btn btn-red">Check</button></form>
+        <form class="card" id="stForm" style="display:flex;gap:10px;padding:16px"><input type="text" id="stRef" placeholder="Reference Number, e.g. VSA-2026-ABC123" value="${esc(ref)}" style="text-transform:uppercase"><button class="btn btn-red">Check</button></form>
         <div id="stOut" style="margin-top:20px"></div>
-        ${mine.length ? `<h3 style="font-size:16px;margin:36px 0 12px">Submitted from this browser</h3>
+        ${mine.length ? `<h3 style="font-size:16px;margin:36px 0 12px">Submitted From This Browser</h3>
           <table class="table"><tbody>${mine.slice().reverse().map((a) => `<tr class="clickable" data-href="#/immigration/status/${esc(a.ref)}"><td><span class="code">${esc(a.ref)}</span></td><td>${esc((IM().stages || []).find((s) => s.key === a.type)?.name || a.type)}</td><td>${fmtDate(a.submittedAt.slice(0, 10))}</td></tr>`).join('')}</tbody></table>` : ''}
       </div></section>`,
       after() {
@@ -740,7 +739,7 @@
         out.innerHTML = `<div class="card"><div class="meta"><span class="code">${esc(ref)}</span><span class="tag ${a.status === 'Approved' ? 'gold' : ''}">${esc(a.status || 'Pending')}</span></div>
           <h3 style="margin-top:12px">${esc(a.typeName || a.type || 'Application')}</h3>
           ${(a.history || []).length ? `<ul class="status-tl">${a.history.map((h) => `<li><b>${esc(h.status)}</b> · <span class="muted">${esc(h.at ? new Date(h.at).toLocaleString() : '')}</span>${h.note ? `<div>${esc(h.note)}</div>` : ''}</li>`).join('')}</ul>` : ''}
-          ${a.canWithdraw ? '<button class="btn btn-line btn-sm" id="wd" style="margin-top:12px">Withdraw application</button>' : ''}</div>`;
+          ${a.canWithdraw ? '<button class="btn btn-line btn-sm" id="wd" style="margin-top:12px">Withdraw Application</button>' : ''}</div>`;
         const wd = document.getElementById('wd');
         if (wd) wd.onclick = async () => {
           if (!confirm('Withdraw this application?')) return;
@@ -766,7 +765,7 @@
         <div><div class="card"><div class="ico">${icon('mail')}</div><h3>National Public Complaints and Proposals Administration</h3>
           <p style="margin-top:8px">Letters are reviewed by the relevant department. You will be contacted on Discord.</p></div></div>
         <form class="form" id="petForm">
-          <h2>Submit a letter</h2>
+          <h2>Submit a Letter</h2>
           ${p.enabled === false ? '<div class="alert info">Submissions are currently closed.</div>' : `
           <div class="fields">
             ${fld({ k: 'robloxUsername', l: 'Roblox username', req: 1 })}${fld({ k: 'discordUsername', l: 'Discord username', req: 1 })}
@@ -776,7 +775,7 @@
             ${fld({ k: 'details', l: 'Details', t: 'textarea', req: 1, full: 1 })}
           </div>
           <div id="submitErr" class="alert hidden" style="margin-top:18px"></div>
-          <div class="form-actions"><span></span><button class="btn btn-red" id="submitBtn">Submit letter</button></div>`}
+          <div class="form-actions"><span></span><button class="btn btn-red" id="submitBtn">Submit Letter</button></div>`}
         </form>
       </div></div>`,
       after() {
@@ -790,7 +789,7 @@
           const btn = document.getElementById('submitBtn'); btn.disabled = true;
           try {
             const ref = await submit(payload, 'Letter');
-            f.innerHTML = `<div class="result"><div class="seal">${icon('check')}</div><h2>Letter received</h2><div class="refno">${esc(ref)}</div><p class="muted">You will be contacted on Discord.</p></div>`;
+            f.innerHTML = `<div class="result"><div class="seal">${icon('check')}</div><h2>Letter Received</h2><div class="refno">${esc(ref)}</div><p class="muted">You will be contacted on Discord.</p></div>`;
           } catch (err) { const b = document.getElementById('submitErr'); b.textContent = err.message; b.classList.remove('hidden'); btn.disabled = false; }
         };
       }
@@ -798,7 +797,7 @@
   }
 
   function notFound() {
-    return { html: pageHero('Page not found', '', [['', '404']]) + `<section class="sec"><div class="wrap"><div class="empty">The page you requested does not exist. <a class="link" href="#/">Return home ${icon('arrow')}</a></div></div></section>` };
+    return { html: pageHero('Page Not Found', '', [['', '404']]) + `<section class="sec"><div class="wrap"><div class="empty">The page you requested does not exist. <a class="link" href="#/">Return Home ${icon('arrow')}</a></div></div></section>` };
   }
 
   /* ---------- router ---------- */
@@ -837,7 +836,7 @@
 
   async function start() {
     try { C = await load(); } catch (e) {
-      app.innerHTML = `<div class="boot"><div style="text-align:center;max-width:420px;padding:20px"><h2>Unable to load site content</h2><p class="muted">data/content.json could not be loaded. If you opened index.html directly from disk, serve the folder with a local web server or view it on GitHub Pages.</p></div></div>`;
+      app.innerHTML = `<div class="boot"><div style="text-align:center;max-width:420px;padding:20px"><h2>Unable to Load Site Content</h2><p class="muted">data/content.json could not be loaded. If you opened index.html directly from disk, serve the folder with a local web server or view it on GitHub Pages.</p></div></div>`;
       return;
     }
     window.APP_CONTENT = C;

@@ -46,7 +46,7 @@
   const strB64 = (str) => b64(te.encode(str));
 
   /* ---------- schema ---------- */
-  const F = (k, l, t = 'text', x = {}) => ({ k, l, t, ...x });
+  const F = (k, l, t = 'text', x = {}) => ({ k, l: U.title(l), t, ...x });
   const STAT = () => WorldMap.STATUSES.map((s) => s.name);
   const SECTIONS = [
     { id: 'site', grp: 'General', label: 'Site & Branding', path: 'site', kind: 'object', fields: [
@@ -55,7 +55,7 @@
       F('disclaimer', 'Disclaimer', 'textarea', { full: 1 }), F('discordInvite', 'Discord invite', 'url'), F('robloxGroup', 'Roblox group', 'url'),
       F('gameLink', 'Roblox game', 'url'), F('founded', 'Founded'), F('noticeEnabled', 'Show site notice', 'checkbox'), F('noticeText', 'Notice text'),
       F('footerNote', 'Footer note', 'text', { full: 1 })] },
-    { id: 'stats', label: 'Homepage Stats', path: 'stats', kind: 'list', title: (i) => i.label, fields: [F('label', 'Label'), F('value', 'Value', 'text', { ph: 'auto' })], blank: { label: '', value: '' } },
+    { id: 'stats', label: 'Homepage Stats', path: 'stats', kind: 'list', title: (i) => i.label, fields: [F('label', 'Label'), F('value', 'Value', 'text', { ph: 'Auto' })], blank: { label: '', value: '' } },
     { id: 'portals', label: 'Quick Links', path: 'portals', kind: 'list', title: (i) => i.name, fields: [F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('link', 'Link', 'text', { full: 1, ph: '#/mofa or https://…' })], blank: { name: '', nameZh: '', link: '' } },
     { id: 'leadership', grp: 'Government', label: 'Leadership', path: 'leadership', kind: 'list', title: (i) => i.title, sub: (i) => i.name, fields: [
       F('title', 'Title'), F('titleZh', 'Title (Chinese)'), F('name', 'Name', 'text', { full: 1 }), F('roblox', 'Roblox username'), F('discord', 'Discord username'), F('image', 'Portrait', 'image', { full: 1 })], blank: { title: '', titleZh: '', name: 'Vacant', roblox: '', discord: '', image: '' } },
@@ -82,7 +82,7 @@
       F('nation', 'Nation (Roblox)'), F('country', 'Map country', 'country'), F('status', 'Status', 'select', { o: STAT }), F('since', 'Established', 'date'),
       F('ourEmbassy', 'Our embassy in their nation', 'checkbox'), F('theirEmbassy', 'Their embassy in our nation', 'checkbox'), F('consulate', 'Consulate', 'checkbox'), F('ambassador', 'Our ambassador'),
       F('ambassadorRoblox', 'Ambassador Roblox username'), F('ambassadorDiscord', 'Ambassador Discord username'),
-      F('entryRule', 'Entry rule for their citizens', 'select', { o: ['Visa-free', 'Visa on arrival', 'Visa required', 'Entry banned'] }), F('entryDays', 'Visa-free days', 'number'),
+      F('entryRule', 'Entry rule for their citizens', 'select', { o: ['Visa-free', 'Visa on arrival', 'Visa required', 'Entry banned'].map((v) => [v, U.title(v)]) }), F('entryDays', 'Visa-free days', 'number'),
       F('discord', 'Their Discord', 'url'), F('lat', 'Pin latitude'), F('lng', 'Pin longitude'), F('notes', 'Notes', 'textarea', { full: 1 })],
       blank: () => ({ nation: 'New nation', country: '', status: 'Diplomatic Relations', since: today(), ourEmbassy: false, theirEmbassy: false, consulate: false, ambassador: '', ambassadorRoblox: '', ambassadorDiscord: '', discord: '', entryRule: 'Visa required', entryDays: '', lat: '', lng: '', notes: '' }) },
     { id: 'archive', label: 'Diplomatic Archive', path: 'mofa.archive', kind: 'list', title: (i) => i.title, sub: (i) => i.code, fields: [
@@ -90,10 +90,10 @@
       F('title', 'Title', 'text', { full: 1 }), F('target', 'Nation', 'text', { list: 'nationList' }), F('date', 'Date', 'date'), F('body', 'Text', 'markdown', { full: 1 }), F('link', 'External link', 'url', { full: 1 })],
       blank: () => ({ code: 'MFA-' + new Date().getFullYear() + '-', title: 'New document', category: 'Diplomatic Note', target: '', date: today(), body: '', link: '' }), prepend: true },
     { id: 'immigration', grp: 'Immigration', label: 'Submissions', path: 'immigration', kind: 'object', fields: [
-      F('endpointMode', 'Send applications to', 'select', { o: [['none', 'Nowhere (closed)'], ['discord_webhook', 'Discord webhook'], ['api', 'Bot API']] }),
+      F('endpointMode', 'Send applications to', 'select', { o: [['none', 'Nowhere (Closed)'], ['discord_webhook', 'Discord Webhook'], ['api', 'Bot API']] }),
       F('webhookUrl', 'Discord webhook URL', 'url', { full: 1 }), F('apiBase', 'Bot API base URL', 'url', { full: 1 }),
       F('interviewLink', 'Interview booking link', 'url'), F('supportLink', 'Support link', 'url'), F('sponsorLink', 'Find a guarantor link', 'url'),
-      F('quizPassMark', 'Knowledge Test pass mark', 'number'), F('permitTypes', 'Residence permit categories', 'csv', { full: 1 })] },
+      F('quizPassMark', 'Knowledge Test pass mark', 'number'), F('permitTypes', 'Residence permit categories', 'tags', { full: 1, ph: 'New Category' })] },
     { id: 'stages', label: 'Application Stages', path: 'immigration.stages', kind: 'list', fixed: true, title: (i) => i.name, sub: (i) => i.step, fields: [
       F('step', 'Step label'), F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('fee', 'Fee'), F('summary', 'Summary', 'textarea', { full: 1 }),
       F('requirements', 'Requirements', 'text', { full: 1 }), F('time', 'Processing time', 'text', { full: 1 })] },
@@ -102,7 +102,7 @@
     { id: 'rules', label: 'Guidance', path: 'immigration.rules', kind: 'list', title: (i) => i.title, fields: [F('title', 'Title', 'text', { full: 1 }), F('body', 'Text', 'textarea', { full: 1 })], blank: { title: '', body: '' } },
     { id: 'quiz', label: 'Knowledge Test', path: 'immigration.quiz', kind: 'list', title: (i) => i.q, fields: [F('q', 'Question', 'text', { full: 1 }), F('options', 'Answers (one per line)', 'lines', { full: 1 }), F('answer', 'Correct answer number', 'answer')], blank: { q: '', options: ['', '', '', ''], answer: 0 } },
     { id: 'petitions', grp: 'Letters & Visits', label: 'Letters & Visits', path: 'petitions', kind: 'object', fields: [
-      F('enabled', 'Accept letters', 'checkbox'), F('webhookUrl', 'Discord webhook URL', 'url', { full: 1 }), F('categories', 'Categories', 'csv', { full: 1 })] },
+      F('enabled', 'Accept letters', 'checkbox'), F('webhookUrl', 'Discord webhook URL', 'url', { full: 1 }), F('categories', 'Categories', 'tags', { full: 1, ph: 'New Category' })] },
     { id: 'raw', grp: 'Advanced', label: 'Raw JSON', kind: 'raw' },
     { id: 'security', label: 'Password & GitHub', kind: 'security' }
   ];
@@ -134,18 +134,18 @@
     if (!auth || !auth.data) return setupScreen();
     loginShell(`<h1>Staff Login</h1><div class="sub">${esc(base.site?.portalName || '')}</div>
       <form id="lf"><input type="password" id="pw" placeholder="Password" autocomplete="current-password" autofocus>
-      <button class="btn btn-red">${icon('lock')} Sign in</button></form>
-      <div class="foot"><a href="#/">Return to site</a></div>`);
+      <button class="btn btn-red">${icon('lock')} Sign In</button></form>
+      <div class="foot"><a href="#/">Return to Site</a></div>`);
     document.getElementById('lf').onsubmit = async (e) => {
       e.preventDefault();
-      const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Signing in…';
+      const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Signing In…';
       try {
         const secret = await unseal(auth, document.getElementById('pw').value);
         sessionStorage.setItem(SESSION_KEY, JSON.stringify({ token: secret.token, owner: auth.owner, repo: auth.repo, branch: auth.branch || 'main' }));
         editor();
       } catch (err) {
         U.toast('Incorrect password.', 'err');
-        btn.disabled = false; btn.innerHTML = `${icon('lock')} Sign in`;
+        btn.disabled = false; btn.innerHTML = `${icon('lock')} Sign In`;
       }
     };
   }
@@ -158,17 +158,17 @@
 
   function setupScreen() {
     const g = guessRepo();
-    loginShell(`<h1>First-time setup</h1><div class="sub">Connect the admin console to your GitHub repository.</div>
+    loginShell(`<h1>First-Time Setup</h1><div class="sub">Connect the admin console to your GitHub repository.</div>
       <form id="sf">
-        <input type="text" id="so" placeholder="GitHub owner" value="${esc(g.owner)}" required>
+        <input type="text" id="so" placeholder="GitHub Owner" value="${esc(g.owner)}" required>
         <input type="text" id="sr" placeholder="Repository" value="${esc(g.repo)}" required>
         <input type="text" id="sb" placeholder="Branch" value="main" required>
-        <input type="password" id="st" placeholder="Fine-grained access token" required>
-        <input type="password" id="sp" placeholder="Choose an admin password" required minlength="10">
-        <input type="password" id="sp2" placeholder="Confirm password" required>
-        <button class="btn btn-red">Save & sign in</button>
+        <input type="password" id="st" placeholder="Fine-Grained Access Token" required>
+        <input type="password" id="sp" placeholder="Choose an Admin Password" required minlength="10">
+        <input type="password" id="sp2" placeholder="Confirm Password" required>
+        <button class="btn btn-red">Save & Sign In</button>
       </form>
-      <div class="foot"><a href="#" id="offline">Edit without GitHub</a> · <a href="#/">Return to site</a></div>`);
+      <div class="foot"><a href="#" id="offline">Edit Without GitHub</a> · <a href="#/">Return to Site</a></div>`);
     document.getElementById('offline').onclick = (e) => { e.preventDefault(); sessionStorage.setItem(SESSION_KEY, JSON.stringify({ offline: true })); editor(); };
     document.getElementById('sf').onsubmit = async (e) => {
       e.preventDefault();
@@ -195,7 +195,7 @@
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
         U.toast('Connected. Admin console ready.', 'ok');
         editor();
-      } catch (err) { U.toast(err.message, 'err'); btn.disabled = false; btn.textContent = 'Save & sign in'; }
+      } catch (err) { U.toast(err.message, 'err'); btn.disabled = false; btn.textContent = 'Save & Sign In'; }
     };
   }
 
@@ -222,12 +222,12 @@
         <div class="admin-top">
           <h1>${esc(sec.label)}</h1>
           <div class="acts">
-            <span id="dirty" class="muted hidden" style="font-size:13px"><span class="dirty-dot"></span>Unpublished changes</span>
+            <span id="dirty" class="muted hidden" style="font-size:13px"><span class="dirty-dot"></span>Unpublished Changes</span>
             <button class="btn btn-line btn-sm" id="aPrev">Preview</button>
             <button class="btn btn-line btn-sm" id="aDisc">Discard</button>
             <button class="btn btn-line btn-sm" id="aDl">Download JSON</button>
             ${s.offline ? '' : '<button class="btn btn-red btn-sm" id="aPub">Publish</button>'}
-            <button class="btn btn-dark btn-sm" id="aOut">Log out</button>
+            <button class="btn btn-dark btn-sm" id="aOut">Log Out</button>
           </div>
         </div>
         ${s.offline ? '<div class="alert info" style="margin-bottom:20px">Offline mode — download the JSON and replace data/content.json in your repository to publish.</div>' : ''}
@@ -278,6 +278,7 @@
         input = `<select ${attrs}>${opts.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${String(val) === String(v) ? 'selected' : ''}>${esc(l)}</option>`; }).join('')}</select>`; break;
       }
       case 'country': input = `<select ${attrs} data-search>${UI.countryOptions(val)}</select>`; break;
+      case 'tags': input = `<select multiple ${attrs} data-creatable${f.ph ? ` data-create-ph="${esc(f.ph)}"` : ''}>${(val || []).map((v) => `<option selected>${esc(v)}</option>`).join('')}</select>`; break;
       case 'countries': input = `<select multiple ${attrs} data-search>${UI.countryOptions(val || [], { empty: false })}</select>`; break;
       case 'csv': input = `<input type="text" ${attrs} value="${esc((val || []).join(', '))}">`; break;
       case 'lines': input = `<textarea ${attrs} style="min-height:110px">${esc((val || []).join('\n'))}</textarea>`; break;
@@ -297,7 +298,7 @@
     } else if (sec.kind === 'list') {
       let list = U.get(draft, sec.path);
       if (!Array.isArray(list)) { list = []; U.set(draft, sec.path, list); }
-      ed.innerHTML = `${sec.fixed ? '' : `<div class="toolbar"><button class="btn btn-red btn-sm" id="addItem">${icon('plus')} Add</button>
+      ed.innerHTML = `${sec.fixed ? '' : `<div class="toolbar"><button class="btn btn-red btn-sm" id="addItem">${icon('plus')} Add New</button>
           <div class="search">${icon('search')}<input type="text" id="edq" placeholder="Filter"></div></div>`}
         <div id="items">${list.map((it, i) => `<details class="ed-item" data-i="${i}" data-s="${esc(JSON.stringify(it).toLowerCase())}">
           <summary>${sec.id === 'relations' ? UI.flag(it.country) : ''}<span class="lbl">${esc(sec.title(it) || 'Untitled')} ${sec.sub ? `<span class="sub">· ${esc(sec.sub(it) || '')}</span>` : ''}</span>
@@ -328,7 +329,7 @@
     } else if (sec.kind === 'raw') {
       ed.innerHTML = `<div class="ed-obj"><textarea id="raw" style="min-height:60vh;font-family:ui-monospace,Menlo,monospace;font-size:12.5px">${esc(JSON.stringify(draft, null, 2))}</textarea>
         <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-red btn-sm" id="rawApply">Apply JSON</button>
-        <label class="btn btn-line btn-sm">${icon('upload')} Import file<input type="file" accept=".json,application/json" id="rawFile" hidden></label></div></div>`;
+        <label class="btn btn-line btn-sm">${icon('upload')} Import File<input type="file" accept=".json,application/json" id="rawFile" hidden></label></div></div>`;
       document.getElementById('rawApply').onclick = () => {
         try { draft = JSON.parse(document.getElementById('raw').value); saveDraft(); U.toast('JSON applied.', 'ok'); editor(); } catch (e) { U.toast('Invalid JSON: ' + e.message, 'err'); }
       };
@@ -342,10 +343,10 @@
         <div class="ed-obj" style="margin-bottom:16px"><h3 style="font-size:17px;margin-bottom:14px">Repository</h3>
           <div class="fields"><div class="field"><label>Repository</label><input type="text" value="${esc(s.owner + '/' + s.repo)}" disabled></div>
           <div class="field"><label>Branch</label><input type="text" value="${esc(s.branch)}" disabled></div></div></div>
-        <form class="ed-obj" id="pwf"><h3 style="font-size:17px;margin-bottom:14px">Change password</h3>
-          <div class="fields"><div class="field"><label>New password</label><input type="password" id="np" minlength="10" required></div>
+        <form class="ed-obj" id="pwf"><h3 style="font-size:17px;margin-bottom:14px">Change Password</h3>
+          <div class="fields"><div class="field"><label>New Password</label><input type="password" id="np" minlength="10" required></div>
           <div class="field"><label>Confirm</label><input type="password" id="np2" required></div>
-          <div class="field full"><label>New access token</label><input type="password" id="nt" placeholder="Leave blank to keep the current token"></div></div>
+          <div class="field full"><label>New Access Token</label><input type="password" id="nt" placeholder="Leave Blank to Keep the Current Token"></div></div>
           <div style="margin-top:16px"><button class="btn btn-red btn-sm">Update</button></div></form>`;
       const pwf = document.getElementById('pwf');
       if (pwf) pwf.onsubmit = async (e) => {
@@ -373,7 +374,7 @@
       const t = el.dataset.t;
       let v = el.value;
       if (t === 'checkbox') v = el.checked;
-      else if (t === 'countries') v = [...el.selectedOptions].map((o) => o.value);
+      else if (t === 'countries' || t === 'tags') v = [...el.selectedOptions].map((o) => o.value);
       else if (t === 'csv') v = el.value.split(',').map((x) => x.trim()).filter(Boolean);
       else if (t === 'lines') v = el.value.split('\n').map((x) => x.trim()).filter(Boolean);
       else if (t === 'answer') v = Math.max(0, (parseInt(el.value, 10) || 1) - 1);

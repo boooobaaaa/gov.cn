@@ -93,12 +93,13 @@
     wrap.appendChild(btn);
     const panel = makePanel();
     let active = -1, items = [], query = '';
-    const searchable = sel.dataset.search !== undefined || sel.options.length > 10;
+    const creatable = sel.dataset.creatable !== undefined;
+    const searchable = !creatable && (sel.dataset.search !== undefined || sel.options.length > 10);
 
     function label() {
       if (multi) {
         const picked = [...sel.selectedOptions];
-        btn.innerHTML = (picked.length ? `<span class="dd-chips">${picked.map((o) => `<span class="dd-chip" data-v="${esc(o.value)}">${flagFor(o)}${esc(o.text)}<i data-x>×</i></span>`).join('')}</span>` : `<span class="dd-ph">Select…</span>`) + chevron;
+        btn.innerHTML = (picked.length ? `<span class="dd-chips">${picked.map((o) => `<span class="dd-chip" data-v="${esc(o.value)}">${flagFor(o)}${esc(o.text)}<i data-x>×</i></span>`).join('')}</span>` : `<span class="dd-ph">${creatable ? 'No Categories' : 'Select…'}</span>`) + chevron;
       } else {
         const o = sel.options[sel.selectedIndex];
         const txt = o ? o.text : '';
@@ -125,9 +126,25 @@
           if (items.length === before) html = html.slice(0, mark);
         } else add(ch);
       });
-      if (!items.length) html += '<div class="dd-empty">No results</div>';
+      if (!items.length) html += `<div class="dd-empty">${creatable ? 'No Categories Yet' : 'No Results'}</div>`;
       html += '</div>';
+      if (creatable) html += `<div class="dd-create"><input type="text" placeholder="${esc(sel.dataset.createPh || 'Add New')}" autocomplete="off"><button type="button" class="btn btn-red btn-sm">${U.icon('plus')} Add</button></div>`;
       panel.innerHTML = html;
+      const ci = panel.querySelector('.dd-create input');
+      if (ci) {
+        const addNew = () => {
+          const v = ci.value.trim(); if (!v) return ci.focus();
+          let o = [...sel.options].find((x) => x.value.toLowerCase() === v.toLowerCase());
+          if (!o) { o = new Option(v, v); sel.add(o); }
+          o.selected = true;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+          label(); build(); api.place();
+          const n = panel.querySelector('.dd-create input'); if (n) n.focus();
+          const l = panel.querySelector('.dd-list'); if (l) l.scrollTop = l.scrollHeight;
+        };
+        panel.querySelector('.dd-create button').onclick = addNew;
+        ci.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); addNew(); } else if (e.key === 'Escape') api.close(true); };
+      }
       const inp = panel.querySelector('.dd-search input');
       if (inp) {
         inp.oninput = () => { query = inp.value; const pos = inp.selectionStart; build(); const n = panel.querySelector('.dd-search input'); n.focus(); n.setSelectionRange(pos, pos); setActive(0); };
