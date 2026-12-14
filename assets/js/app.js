@@ -18,6 +18,7 @@
   const rels = () => (C.mofa && C.mofa.relations) || [];
   const flagOfNation = (n) => { const r = rels().find((x) => x.nation === n); return r ? Countries.resolve(r.country) : ''; };
   const zhGlyph = (d) => (d.nameZh || d.name || '?').replace(/^(中华人民共和国|中国人民|中国|国家|国务院)/, '').replace(/^国(?=防)/, '').slice(0, 1);
+  const logoOf = (d) => d.logo || (C.site && C.site.defaultMinistryLogo) || '';
   const activeRels = () => rels().filter((r) => r.status !== 'Relations Suspended');
   const statVal = (s) => {
     if (String(s.value).trim().toLowerCase() !== 'auto') return s.value;
@@ -222,7 +223,7 @@
         <div class="toolbar"><div class="search">${icon('search')}<input type="text" id="dq" placeholder="Search Ministries"></div></div>
         <div id="dlist">${Object.entries(groups).map(([g, ds]) => `<div class="dept-group" data-g><h3>${esc(U.title(g))}</h3><div class="grid-3">
           ${ds.map((d) => `<a class="card dept" data-s="${esc((d.name + ' ' + d.nameZh + ' ' + d.abbr).toLowerCase())}" href="#/ministries/${esc(d.id)}">
-            <div class="ab${d.logo ? ' has-logo' : ''}">${d.logo ? `<img src="${esc(U.src(d.logo))}" alt="">` : esc(zhGlyph(d))}</div>
+            <div class="ab${logoOf(d) ? ' has-logo' : ''}">${logoOf(d) ? `<img src="${esc(U.src(logoOf(d)))}" alt="">` : esc(zhGlyph(d))}</div>
             <div><div class="nm">${esc(d.name)}</div><div class="zh">${esc(d.nameZh)}${d.abbr ? ` · ${esc(d.abbr)}` : ''}</div></div></a>`).join('')}
         </div></div>`).join('')}</div>
       </div></section>`,
@@ -241,7 +242,7 @@
     const d = (C.departments || []).find((x) => x.id === id);
     if (!d) return notFound();
     return {
-      html: pageHero(d.name, d.nameZh, [['ministries', 'Ministries'], ['', d.abbr || d.name]], { bg: d.banner, logo: d.logo }) + `
+      html: pageHero(d.name, d.nameZh, [['ministries', 'Ministries'], ['', d.abbr || d.name]], { bg: d.banner, logo: logoOf(d) }) + `
       <div class="wrap"><div class="article">
         <div class="prose">${d.summary ? `<p style="font-size:19px;color:var(--ink)">${esc(d.summary)}</p>` : ''}${md(d.body)}
           ${d.link ? `<p><a class="btn btn-red" style="text-decoration:none;color:#fff" href="${esc(U.safeUrl(d.link))}">Visit ${esc(d.abbr || 'Ministry')} ${icon('arrow')}</a></p>` : ''}</div>
@@ -339,6 +340,7 @@
 
 
   /* ---------- Armed Forces ---------- */
+  const PLA = "People's Liberation Army";
   const MIL = () => C.military || (window.DEFAULTS && DEFAULTS.military) || { command: [], branches: [] };
   const TYPE_ORDER = ['Service', 'Arm', 'Armed Police', 'Other'];
   const TYPE_HEAD = { Service: ['Services', '军种', 'Four Services'], Arm: ['Arms', '兵种', 'Four Arms'], 'Armed Police': ['Armed Police', '武警', 'People’s Armed Police'], Other: ['Other Forces', '其他', 'Other Forces'] };
@@ -358,7 +360,7 @@
     const heads = br.filter((b) => (b.leaders || [])[0]).map((b) => orgNode({ ...b.leaders[0], _branch: `<div class="bl">${esc(b.abbr || b.name)}</div>` }, 'branch-node', `--bc:${esc(b.color || '#C8102E')}`));
     const grouped = TYPE_ORDER.map((t) => [t, br.filter((b) => (b.type || 'Other') === t)]).filter(([, l]) => l.length);
     return {
-      html: pageHero('Armed Forces', '中国人民解放军', [['military', 'Armed Forces']], { sub: m.intro }) + `
+      html: pageHero(PLA, '中国人民解放军', [['military', PLA]], { sub: m.intro }) + `
       ${br.length ? `<section class="sec" style="padding-bottom:0"><div class="wrap">${sliderHtml(br.map((b) => `<div class="sl-slide">
           <div class="bg" style="background-color:${esc(b.color || '#3A050D')};${b.banner ? `background-image:url('${esc(U.src(b.banner))}')` : `background-image:linear-gradient(135deg, ${esc(b.color || '#3A050D')}, #0b0c10)`}"></div>
           <div class="cap"><div class="zh">${esc(b.nameZh)}</div><h3>${esc(b.name)}</h3>${b.motto || b.summary ? `<p>${esc(b.motto || b.summary)}</p>` : '<p></p>'}
@@ -399,7 +401,7 @@
     const units = (m.units || []).filter((u) => u.branch === b.id);
     const topUnits = units.filter((u) => !u.parent || !units.some((x) => x.id === u.parent && x.id !== u.id));
     return {
-      html: pageHero(b.name, b.nameZh, [['military', 'Armed Forces'], ['', b.abbr || b.name]], { bg: b.banner, logo: b.emblem, color: b.color, sub: b.motto }) + `
+      html: pageHero(b.name, b.nameZh, [['military', PLA], ['', b.abbr || b.name]], { bg: b.banner, logo: b.emblem, color: b.color, sub: b.motto }) + `
       ${gal.length ? `<section class="sec" style="padding-bottom:0"><div class="wrap">${sliderHtml(gal.map((g) => `<div class="sl-slide photo"><div class="bg" style="background-image:url('${esc(U.src(g.image))}')"></div>${g.caption ? `<div class="cap"><p>${esc(g.caption)}</p></div>` : ''}</div>`).join(''), 5000)}</div></section>` : ''}
       <div class="wrap"><div class="article">
         <div class="prose">${b.summary ? `<p style="font-size:19px;color:var(--ink)">${esc(b.summary)}</p>` : ''}${md(b.body)}</div>
@@ -415,7 +417,7 @@
       ${topUnits.length ? `<section class="sec"><div class="wrap">${secHead('Order of Battle', '编制序列', 'Divisions & Units')}
         <div class="grid-3">${topUnits.map((u) => unitCard(u, b)).join('')}</div></div></section>` : ''}
       ${L.length ? `<section class="sec alt"><div class="wrap">${secHead('Leadership', '领导', 'Branch Command')}${tiersHtml([L.slice(0, 1).map((p) => orgNode(p)), L.slice(1).map((p) => orgNode(p))])}</div></section>` : ''}
-      ${others.length ? `<section class="sec"><div class="wrap">${secHead('Armed Forces', '中国人民解放军', 'Other Branches', ['#/military', 'All Branches'])}
+      ${others.length ? `<section class="sec"><div class="wrap">${secHead(PLA, '中国人民解放军', 'Other Branches', ['#/military', 'All Branches'])}
         <div class="grid-4">${others.slice(0, 4).map(branchCard).join('')}</div></div></section>` : ''}`
     };
   }
@@ -442,7 +444,7 @@
     const enlist = u.enlistLink || b.enlistLink || m.enlistLink;
     const parent = chain[chain.length - 1];
     return {
-      html: pageHero(u.name, u.nameZh, [['military', 'Armed Forces'], [`military/${b.id}`, b.abbr || b.name], ...chain.map((c) => [`military/${b.id}/${c.id}`, c.abbr || c.name]), ['', u.abbr || u.name]], { bg: u.banner, logo: u.emblem, color: b.color, sub: u.motto }) + `
+      html: pageHero(u.name, u.nameZh, [['military', PLA], [`military/${b.id}`, b.abbr || b.name], ...chain.map((c) => [`military/${b.id}/${c.id}`, c.abbr || c.name]), ['', u.abbr || u.name]], { bg: u.banner, logo: u.emblem, color: b.color, sub: u.motto }) + `
       ${gal.length ? `<section class="sec" style="padding-bottom:0"><div class="wrap">${sliderHtml(gal.map((g) => `<div class="sl-slide photo"><div class="bg" style="background-image:url('${esc(U.src(g.image))}')"></div>${g.caption ? `<div class="cap"><p>${esc(g.caption)}</p></div>` : ''}</div>`).join(''), 5000)}</div></section>` : ''}
       <div class="wrap"><div class="article">
         <div class="prose">${u.summary ? `<p style="font-size:19px;color:var(--ink)">${esc(u.summary)}</p>` : ''}${md(u.body)}</div>
@@ -869,7 +871,7 @@
           ${a.canWithdraw ? '<button class="btn btn-line btn-sm" id="wd" style="margin-top:12px">Withdraw Application</button>' : ''}</div>`;
         const wd = document.getElementById('wd');
         if (wd) wd.onclick = async () => {
-          if (!confirm('Withdraw this application?')) return;
+          if (!(await UI.confirm('Your application will be withdrawn and closed.', { title: 'Withdraw Application?', ok: 'Withdraw', danger: true }))) return;
           const w = await fetch(im.apiBase.replace(/\/$/, '') + '/applications/' + encodeURIComponent(ref) + '/withdraw', { method: 'POST' });
           U.toast(w.ok ? 'Application withdrawn.' : 'Could not withdraw.', w.ok ? 'ok' : 'err');
           if (w.ok) lookup(ref);

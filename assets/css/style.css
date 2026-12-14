@@ -652,3 +652,12 @@ a.card.rv.in:hover { transform: translateY(-2px); }
 
 .dept .ab.has-logo { background: #fff; border: 1px solid var(--line); overflow: hidden; }
 .dept .ab img { width: 100%; height: 100%; object-fit: cover; }
+
+.confirm-card { width: 420px; }
+.confirm-body { display: flex; gap: 16px; padding: 24px 24px 20px; }
+.confirm-body h3 { font-size: 19px; margin-bottom: 6px; }
+.confirm-body p { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; word-break: break-word; }
+.confirm-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; background: #F3F1EE; color: var(--ink-2); }
+.confirm-ic.danger { background: #FBEEEF; color: var(--red); }
+.confirm-ic .ic { width: 20px; height: 20px; }
+.confirm-card .modal-foot { background: #FBFAF8; border-radius: 0 0 18px 18px; }

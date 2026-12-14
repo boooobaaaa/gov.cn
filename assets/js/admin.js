@@ -61,6 +61,8 @@
       F('title', 'Title'), F('titleZh', 'Title (Chinese)'), F('name', 'Name', 'text', { full: 1 }), F('roblox', 'Roblox username'), F('discord', 'Discord username'), F('image', 'Portrait', 'image', { full: 1, crop: { r: 4 / 3, w: 1000 } })], blank: { title: '', titleZh: '', name: 'Vacant', roblox: '', discord: '', image: '' } },
     { id: 'institutions', label: 'State Organs', path: 'institutions', kind: 'list', title: (i) => i.name, sub: (i) => i.nameZh, fields: [
       F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('abbr', 'Abbreviation'), F('head', 'Head'), F('headRoblox', 'Head Roblox username'), F('headDiscord', 'Head Discord username'), F('role', 'Role', 'textarea', { full: 1 }), F('link', 'Link', 'text', { full: 1 })], blank: { name: '', nameZh: '', abbr: '', role: '', head: '', headRoblox: '', headDiscord: '', link: '' } },
+    { id: 'minset', label: 'Ministry Settings', path: 'site', kind: 'object', fields: [
+      F('defaultMinistryLogo', 'Default ministry logo', 'image', { full: 1, crop: { r: 1, w: 400, png: 1 } })] },
     { id: 'departments', label: 'Ministries', path: 'departments', kind: 'list', title: (i) => i.name, sub: (i) => i.group, fields: [
       F('group', 'Category', 'select', { o: ['Constituent Department', 'Directly Under the State Council', 'National Administration', 'Other'] }), F('abbr', 'Abbreviation'),
       F('name', 'Name'), F('nameZh', 'Name (Chinese)'), F('headTitle', 'Head title'), F('head', 'Head'), F('headRoblox', 'Head Roblox username'), F('headDiscord', 'Head Discord username'),
@@ -302,7 +304,7 @@
     UI.slide(root.querySelector('.admin-side nav'), 'admin-nav', { vertical: true });
 
     document.getElementById('aOut').onclick = () => { sessionStorage.removeItem(SESSION_KEY); location.hash = '#/'; };
-    document.getElementById('aDisc').onclick = () => { if (!isDirty() || confirm('Discard all unpublished changes?')) { draft = clone(base); localStorage.removeItem(DRAFT_KEY); editor(); } };
+    document.getElementById('aDisc').onclick = async () => { if (!isDirty() || await UI.confirm('All edits that have not been published will be lost.', { title: 'Discard Changes?', ok: 'Discard', danger: true })) { draft = clone(base); localStorage.removeItem(DRAFT_KEY); editor(); } };
     document.getElementById('aDl').onclick = () => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(draft, null, 2)], { type: 'application/json' }));
@@ -404,7 +406,7 @@
           const el = document.querySelector(`.ed-item[data-i="${j}"]`); if (el) el.open = true;
         }));
         const del = d.querySelector('[data-del]');
-        if (del) del.onclick = (e) => { e.preventDefault(); if (confirm(`Delete "${sec.title(list[i]) || 'this item'}"?`)) { list.splice(i, 1); saveDraft(); renderSection(sec); count(); } };
+        if (del) del.onclick = async (e) => { e.preventDefault(); e.stopPropagation(); if (await UI.confirm(`"${sec.title(list[i]) || 'This item'}" will be removed. You can undo this with Discard until you publish.`, { title: 'Delete Item?', ok: 'Delete', danger: true })) { list.splice(i, 1); saveDraft(); renderSection(sec); count(); } };
       });
     } else if (sec.kind === 'raw') {
       ed.innerHTML = `<div class="ed-obj"><textarea id="raw" style="min-height:60vh;font-family:ui-monospace,Menlo,monospace;font-size:12.5px">${esc(JSON.stringify(draft, null, 2))}</textarea>
@@ -488,7 +490,7 @@
         [list[j], list[k]] = [list[k], list[j]]; saveDraft(); rerender(); return;
       }
       if ((b = t.closest('[data-sub-del]'))) {
-        if (!confirm('Remove this entry?')) return;
+        if (!(await UI.confirm('This entry will be removed.', { title: 'Remove Entry?', ok: 'Remove', danger: true }))) return;
         U.get(draft, b.dataset.subPath).splice(+b.dataset.j, 1); saveDraft(); rerender(); return;
       }
       if ((b = t.closest('[data-img-clear]'))) {

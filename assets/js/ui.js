@@ -390,6 +390,40 @@
     go(0); restart();
   };
 
+  /* ---------- Confirm dialog ---------- */
+  // Resolves true when confirmed, false otherwise.
+  UI.confirm = (message, { title = 'Are You Sure?', ok = 'Confirm', cancel = 'Cancel', danger = false } = {}) => new Promise((resolve) => {
+    const prev = document.activeElement;
+    const m = document.createElement('div');
+    m.className = 'modal';
+    m.setAttribute('role', 'alertdialog');
+    m.setAttribute('aria-modal', 'true');
+    m.innerHTML = `<div class="modal-card confirm-card"><div class="confirm-body">
+        <div class="confirm-ic${danger ? ' danger' : ''}">${U.icon(danger ? 'trash' : 'flag')}</div>
+        <div><h3>${esc(title)}</h3><p>${esc(message)}</p></div></div>
+      <div class="modal-foot"><span style="flex:1"></span><button type="button" class="btn btn-line btn-sm" data-no>${esc(cancel)}</button>
+        <button type="button" class="btn ${danger ? 'btn-red' : 'btn-dark'} btn-sm" data-yes>${esc(ok)}</button></div></div>`;
+    document.body.appendChild(m);
+    requestAnimationFrame(() => m.classList.add('show'));
+    const yes = m.querySelector('[data-yes]');
+    yes.focus();
+    const close = (v) => {
+      m.classList.remove('show'); document.removeEventListener('keydown', key, true);
+      setTimeout(() => m.remove(), 200);
+      if (prev && prev.focus) prev.focus();
+      resolve(v);
+    };
+    const key = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); close(false); }
+      else if (e.key === 'Enter') { e.preventDefault(); close(document.activeElement !== m.querySelector('[data-no]')); }
+      else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === yes ? m.querySelector('[data-no]') : yes).focus(); }
+    };
+    document.addEventListener('keydown', key, true);
+    yes.onclick = () => close(true);
+    m.querySelector('[data-no]').onclick = () => close(false);
+    m.addEventListener('mousedown', (e) => { if (e.target === m) close(false); });
+  });
+
   /* ---------- Image cropper ---------- */
   // Opens a modal; resolves { blob, dataURL, crop } or null when cancelled.
   UI.crop = ({ src, ratio = 3, outW = 1600, type = 'image/jpeg', init = null, title = 'Adjust Image' }) => new Promise((resolve) => {
